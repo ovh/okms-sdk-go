@@ -83,6 +83,10 @@ type ServiceKeyApi interface {
 	// ListServiceKeys returns a page of service keys. The response contains a continuationToken that must be passed to the
 	// subsequent calls in order to get the next page. The state parameter when no nil is used to query keys having a specific state.
 	ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates) (*types.ListServiceKeysResponse, error)
+	// ListServiceKeyDependencies returns a page of the OVHcloud services that provide or use the domain's service keys.
+	// The params, which can be nil, filter the listed keys and carry the pagination size and cursor. The cursor of the
+	// next page is returned in PageCursorNext, which is empty on the last page.
+	ListServiceKeyDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error)
 	// UpdateServiceKey updates some service key metadata.
 	UpdateServiceKey(ctx context.Context, okmsId, keyId uuid.UUID, body types.PatchServiceKeyRequest) (*types.GetServiceKeyResponse, error)
 }
@@ -126,6 +130,10 @@ type SecretApi interface {
 type SecretApiV2 interface {
 	// ListSecretV2 returns a page of secrets.
 	ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error)
+	// ListSecretDependencies returns a page of the OVHcloud services that provide or use the domain's secrets.
+	// The params, which can be nil, filter the listed secrets and carry the pagination size and cursor. The cursor of the
+	// next page is returned in PageCursorNext, which is empty on the last page.
+	ListSecretDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error)
 	// PostSecretV2 creates a new secret with metadata.
 	PostSecretV2(ctx context.Context, okmsId uuid.UUID, body types.PostSecretV2Request) (*types.PostSecretV2Response, error)
 	// DeleteSecretV2 deletes a secret and all its versions. Use [WithForce] if OVHcloud services use the secret.

@@ -484,6 +484,21 @@ func (client *apiClient) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, 
 	return r.JSON200, err
 }
 
+// ListServiceKeyDependencies returns a page of the OVHcloud services that provide or use the domain's service keys.
+func (client *apiClient) ListServiceKeyDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error) {
+	r, err := mapRestErr(client.inner.ListServiceKeyDependenciesWithResponse(ctx, okmsId, params))
+	if err != nil {
+		return nil, err
+	}
+
+	resp := &types.ListServiceKeyDependencyResponseWithPagination{
+		ListServiceKeyDependencyResponse: *r.JSON200,
+		PageCursorNext:                   r.HTTPResponse.Header.Get("X-Pagination-Cursor-Next"),
+	}
+
+	return resp, err
+}
+
 // ActivateServiceKey activates or re-activates a service key.
 func (client *apiClient) ActivateServiceKey(ctx context.Context, okmsId, keyId uuid.UUID) error {
 	_, err := mapRestErr(client.inner.ActivateServiceKeyWithResponse(ctx, okmsId, keyId))
@@ -747,6 +762,21 @@ func (client *apiClient) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pag
 	resp := &types.ListSecretV2ResponseWithPagination{
 		ListSecretV2Response: *r.JSON200,
 		PageCursorNext:       r.HTTPResponse.Header.Get("X-Pagination-Cursor-Next"),
+	}
+
+	return resp, err
+}
+
+// ListSecretDependencies returns a page of the OVHcloud services that provide or use the domain's secrets.
+func (client *apiClient) ListSecretDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error) {
+	r, err := mapRestErr(client.inner.ListSecretDependenciesWithResponse(ctx, okmsId, params))
+	if err != nil {
+		return nil, err
+	}
+
+	resp := &types.ListSecretDependencyResponseWithPagination{
+		ListSecretDependencyResponse: *r.JSON200,
+		PageCursorNext:               r.HTTPResponse.Header.Get("X-Pagination-Cursor-Next"),
 	}
 
 	return resp, err

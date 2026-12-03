@@ -1300,6 +1300,66 @@ func (_c *APIMock_GetWrappedServiceKey_Call) RunAndReturn(run func(context.Conte
 	return _c
 }
 
+// ListSecretDependencies provides a mock function with given fields: ctx, okmsId, params
+func (_m *APIMock) ListSecretDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error) {
+	ret := _m.Called(ctx, okmsId, params)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListSecretDependencies")
+	}
+
+	var r0 *types.ListSecretDependencyResponseWithPagination
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error)); ok {
+		return rf(ctx, okmsId, params)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) *types.ListSecretDependencyResponseWithPagination); ok {
+		r0 = rf(ctx, okmsId, params)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*types.ListSecretDependencyResponseWithPagination)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) error); ok {
+		r1 = rf(ctx, okmsId, params)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// APIMock_ListSecretDependencies_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListSecretDependencies'
+type APIMock_ListSecretDependencies_Call struct {
+	*mock.Call
+}
+
+// ListSecretDependencies is a helper method to define mock.On call
+//   - ctx context.Context
+//   - okmsId uuid.UUID
+//   - params *types.ListSecretDependenciesParams
+func (_e *APIMock_Expecter) ListSecretDependencies(ctx interface{}, okmsId interface{}, params interface{}) *APIMock_ListSecretDependencies_Call {
+	return &APIMock_ListSecretDependencies_Call{Call: _e.mock.On("ListSecretDependencies", ctx, okmsId, params)}
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams)) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*types.ListSecretDependenciesParams))
+	})
+	return _c
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) Return(_a0 *types.ListSecretDependencyResponseWithPagination, _a1 error) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) RunAndReturn(run func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error)) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ListSecretV2 provides a mock function with given fields: ctx, okmsId, pageSize, pageCursor
 func (_m *APIMock) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error) {
 	ret := _m.Called(ctx, okmsId, pageSize, pageCursor)
@@ -1419,6 +1479,66 @@ func (_c *APIMock_ListSecretVersionV2_Call) Return(_a0 *types.ListSecretVersionV
 }
 
 func (_c *APIMock_ListSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, *string) (*types.ListSecretVersionV2ResponseWithPagination, error)) *APIMock_ListSecretVersionV2_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListServiceKeyDependencies provides a mock function with given fields: ctx, okmsId, params
+func (_m *APIMock) ListServiceKeyDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error) {
+	ret := _m.Called(ctx, okmsId, params)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListServiceKeyDependencies")
+	}
+
+	var r0 *types.ListServiceKeyDependencyResponseWithPagination
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error)); ok {
+		return rf(ctx, okmsId, params)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) *types.ListServiceKeyDependencyResponseWithPagination); ok {
+		r0 = rf(ctx, okmsId, params)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*types.ListServiceKeyDependencyResponseWithPagination)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) error); ok {
+		r1 = rf(ctx, okmsId, params)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// APIMock_ListServiceKeyDependencies_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListServiceKeyDependencies'
+type APIMock_ListServiceKeyDependencies_Call struct {
+	*mock.Call
+}
+
+// ListServiceKeyDependencies is a helper method to define mock.On call
+//   - ctx context.Context
+//   - okmsId uuid.UUID
+//   - params *types.ListServiceKeyDependenciesParams
+func (_e *APIMock_Expecter) ListServiceKeyDependencies(ctx interface{}, okmsId interface{}, params interface{}) *APIMock_ListServiceKeyDependencies_Call {
+	return &APIMock_ListServiceKeyDependencies_Call{Call: _e.mock.On("ListServiceKeyDependencies", ctx, okmsId, params)}
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams)) *APIMock_ListServiceKeyDependencies_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*types.ListServiceKeyDependenciesParams))
+	})
+	return _c
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) Return(_a0 *types.ListServiceKeyDependencyResponseWithPagination, _a1 error) *APIMock_ListServiceKeyDependencies_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) RunAndReturn(run func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error)) *APIMock_ListServiceKeyDependencies_Call {
 	_c.Call.Return(run)
 	return _c
 }

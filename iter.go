@@ -236,3 +236,167 @@ func (it SecretVersionIter) Iter(ctx context.Context) iter.Seq2[*types.SecretV2V
 		}
 	}
 }
+
+// ListAllServiceKeyDependencies returns an iterator to go through all the service key dependencies without having to deal with pagination.
+// The params, which can be nil, are sent with every page request: their filters and page size apply to all pages, and
+// their pagination cursor, when not nil, is the page to start from. The params are not modified.
+func (client *Client) ListAllServiceKeyDependencies(okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams) ServiceKeyDependencyIter {
+	var p types.ListServiceKeyDependenciesParams
+	if params != nil {
+		p = *params
+	}
+	return ServiceKeyDependencyIter{
+		client: client.API,
+		OkmsId: okmsId,
+		params: p,
+		buf:    nil,
+	}
+}
+
+// ServiceKeyDependencyIter is an iterator for service key dependencies. It helps in iterating efficiently over multiple pages
+// without having to deal with the pagination.
+type ServiceKeyDependencyIter struct {
+	OkmsId uuid.UUID
+	client ServiceKeyApi
+	params types.ListServiceKeyDependenciesParams
+	buf    *types.ListServiceKeyDependencyResponseWithPagination
+	err    error
+}
+
+// Next checks if there is another service key dependency to return, and advance the cursor if so.
+// It returns true if there is another service key dependency to get, false otherwise.
+// Once the cursor has advanced, the next service key dependency can be retrieved with a call to Value().
+func (it *ServiceKeyDependencyIter) Next(ctx context.Context) bool {
+	if it.err != nil {
+		return false
+	}
+	if it.buf == nil {
+		params := it.params
+		it.buf, it.err = it.client.ListServiceKeyDependencies(ctx, it.OkmsId, &params)
+		if it.err != nil {
+			return true
+		}
+		return len(it.buf.ListServiceKeyDependencyResponse) > 0
+	}
+	if len(it.buf.ListServiceKeyDependencyResponse) > 1 {
+		it.buf.ListServiceKeyDependencyResponse = it.buf.ListServiceKeyDependencyResponse[1:]
+		return true
+	}
+
+	if it.buf.PageCursorNext != "" {
+		params := it.params
+		params.XPaginationCursor = &it.buf.PageCursorNext
+		it.buf, it.err = it.client.ListServiceKeyDependencies(ctx, it.OkmsId, &params)
+		return it.err != nil || len(it.buf.ListServiceKeyDependencyResponse) > 0
+	}
+	return false
+}
+
+// Value returns the last service key dependency fetched by the iterator after calling Next(), or any error that has occurred internally during the fetch.
+//
+// Calling Value() multiple times will return the same result unless Next() has been called and has returned true.
+func (it *ServiceKeyDependencyIter) Value() (*types.ServiceKeyDependency, error) {
+	if it.err != nil {
+		return nil, it.err
+	}
+	if len(it.buf.ListServiceKeyDependencyResponse) > 0 {
+		val := it.buf.ListServiceKeyDependencyResponse[0]
+		return &val, nil
+	}
+	return nil, nil
+}
+
+// Iter returns a go 1.23+ iterator that can be ranged over. The iterator yields 2 values which are
+// the service key dependency and an error. The dependency is null if err is not, and err is null if dependency is not.
+func (it ServiceKeyDependencyIter) Iter(ctx context.Context) iter.Seq2[*types.ServiceKeyDependency, error] {
+	return func(yield func(*types.ServiceKeyDependency, error) bool) {
+		for it.Next(ctx) {
+			k, err := it.Value()
+			if !yield(k, err) || err != nil {
+				return
+			}
+		}
+	}
+}
+
+// ListAllSecretDependencies returns an iterator to go through all the secret dependencies without having to deal with pagination.
+// The params, which can be nil, are sent with every page request: their filters and page size apply to all pages, and
+// their pagination cursor, when not nil, is the page to start from. The params are not modified.
+func (client *Client) ListAllSecretDependencies(okmsId uuid.UUID, params *types.ListSecretDependenciesParams) SecretDependencyIter {
+	var p types.ListSecretDependenciesParams
+	if params != nil {
+		p = *params
+	}
+	return SecretDependencyIter{
+		client: client.API,
+		OkmsId: okmsId,
+		params: p,
+		buf:    nil,
+	}
+}
+
+// SecretDependencyIter is an iterator for secret dependencies. It helps in iterating efficiently over multiple pages
+// without having to deal with the pagination.
+type SecretDependencyIter struct {
+	OkmsId uuid.UUID
+	client SecretApiV2
+	params types.ListSecretDependenciesParams
+	buf    *types.ListSecretDependencyResponseWithPagination
+	err    error
+}
+
+// Next checks if there is another secret dependency to return, and advance the cursor if so.
+// It returns true if there is another secret dependency to get, false otherwise.
+// Once the cursor has advanced, the next secret dependency can be retrieved with a call to Value().
+func (it *SecretDependencyIter) Next(ctx context.Context) bool {
+	if it.err != nil {
+		return false
+	}
+	if it.buf == nil {
+		params := it.params
+		it.buf, it.err = it.client.ListSecretDependencies(ctx, it.OkmsId, &params)
+		if it.err != nil {
+			return true
+		}
+		return len(it.buf.ListSecretDependencyResponse) > 0
+	}
+	if len(it.buf.ListSecretDependencyResponse) > 1 {
+		it.buf.ListSecretDependencyResponse = it.buf.ListSecretDependencyResponse[1:]
+		return true
+	}
+
+	if it.buf.PageCursorNext != "" {
+		params := it.params
+		params.XPaginationCursor = &it.buf.PageCursorNext
+		it.buf, it.err = it.client.ListSecretDependencies(ctx, it.OkmsId, &params)
+		return it.err != nil || len(it.buf.ListSecretDependencyResponse) > 0
+	}
+	return false
+}
+
+// Value returns the last secret dependency fetched by the iterator after calling Next(), or any error that has occurred internally during the fetch.
+//
+// Calling Value() multiple times will return the same result unless Next() has been called and has returned true.
+func (it *SecretDependencyIter) Value() (*types.SecretDependency, error) {
+	if it.err != nil {
+		return nil, it.err
+	}
+	if len(it.buf.ListSecretDependencyResponse) > 0 {
+		val := it.buf.ListSecretDependencyResponse[0]
+		return &val, nil
+	}
+	return nil, nil
+}
+
+// Iter returns a go 1.23+ iterator that can be ranged over. The iterator yields 2 values which are
+// the secret dependency and an error. The dependency is null if err is not, and err is null if dependency is not.
+func (it SecretDependencyIter) Iter(ctx context.Context) iter.Seq2[*types.SecretDependency, error] {
+	return func(yield func(*types.SecretDependency, error) bool) {
+		for it.Next(ctx) {
+			k, err := it.Value()
+			if !yield(k, err) || err != nil {
+				return
+			}
+		}
+	}
+}

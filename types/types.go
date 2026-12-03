@@ -10,6 +10,16 @@ type ListSecretVersionV2ResponseWithPagination struct {
 	PageCursorNext              string
 }
 
+type ListServiceKeyDependencyResponseWithPagination struct {
+	ListServiceKeyDependencyResponse ListServiceKeyDependencyResponse
+	PageCursorNext                   string
+}
+
+type ListSecretDependencyResponseWithPagination struct {
+	ListSecretDependencyResponse ListSecretDependencyResponse
+	PageCursorNext               string
+}
+
 // RequestOption configures a single call of the high-level API methods that accept it.
 // It is declared here, and aliased as okms.RequestOption, so that the generated mocks
 // can refer to it without importing the okms package. Build it with okms.WithForce.
