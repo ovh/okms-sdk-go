@@ -517,7 +517,7 @@ func (client *apiClient) DeactivateServiceKey(ctx context.Context, okmsId, keyId
 // DeleteServiceKey deletes a deactivated service key. The key cannot be recovered after deletion.
 // It will fail if the key is not deactivated.
 func (client *apiClient) DeleteServiceKey(ctx context.Context, okmsId, keyId uuid.UUID) error {
-	_, err := mapRestErr(client.inner.DeleteServiceKeyWithResponse(ctx, okmsId, keyId))
+	_, err := mapRestErr(client.inner.DeleteServiceKeyWithResponse(ctx, okmsId, keyId, nil))
 	return err
 }
 
@@ -613,19 +613,19 @@ func (client *apiClient) Verify(ctx context.Context, okmsId, keyId uuid.UUID, al
 
 // DeleteSecretMetadata deletes secret metadata and all versions.
 func (client *apiClient) DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretMetadataWithResponse(ctx, okmsId, path))
+	_, err := mapRestErr(client.inner.DeleteSecretMetadataWithResponse(ctx, okmsId, path, nil))
 	return err
 }
 
 // DeleteSecretRequest deletes the latest version of a secret. This marks the version as deleted but the underlying data will not be removed.
 func (client *apiClient) DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretRequestWithResponse(ctx, okmsId, path))
+	_, err := mapRestErr(client.inner.DeleteSecretRequestWithResponse(ctx, okmsId, path, nil))
 	return err
 }
 
 // DeleteSecretVersions deletes the specified secret version. This marks the versions as deleted but the underlying data will not be removed.
 func (client *apiClient) DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	_, err := mapRestErr(client.inner.DeleteSecretVersionsWithResponse(ctx, okmsId, path, types.SecretVersionsRequest{Versions: versions}))
+	_, err := mapRestErr(client.inner.DeleteSecretVersionsWithResponse(ctx, okmsId, path, nil, types.SecretVersionsRequest{Versions: versions}))
 	return err
 }
 
@@ -688,7 +688,7 @@ func (client *apiClient) PostSecretConfig(ctx context.Context, okmsId uuid.UUID,
 
 // PutSecretDestroy permanently removes the data of the specified versions from the secrets store.
 func (client *apiClient) PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	_, err := mapRestErr(client.inner.PutSecretDestroyWithResponse(ctx, okmsId, path, types.SecretVersionsRequest{Versions: versions}))
+	_, err := mapRestErr(client.inner.PutSecretDestroyWithResponse(ctx, okmsId, path, nil, types.SecretVersionsRequest{Versions: versions}))
 	return err
 }
 
@@ -700,7 +700,7 @@ func (client *apiClient) PostSecretMetadata(ctx context.Context, okmsId uuid.UUI
 
 // PostSecretRequest creates or updates a secret.
 func (client *apiClient) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest) (*types.PostSecretResponse, error) {
-	r, err := mapRestErr(client.inner.PostSecretRequestWithResponse(ctx, okmsId, path, body))
+	r, err := mapRestErr(client.inner.PostSecretRequestWithResponse(ctx, okmsId, path, nil, body))
 	if err != nil {
 		return nil, err
 	}
@@ -739,7 +739,7 @@ func (client *apiClient) PostSecretV2(ctx context.Context, okmsId uuid.UUID, bod
 
 // DeleteSecretV2 deletes a secret and all its versions.
 func (client *apiClient) DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretV2WithResponse(ctx, okmsId, path))
+	_, err := mapRestErr(client.inner.DeleteSecretV2WithResponse(ctx, okmsId, path, nil))
 	return err
 }
 
@@ -795,7 +795,7 @@ func (client *apiClient) GetSecretVersionV2(ctx context.Context, okmsId uuid.UUI
 
 // Updates the status of a secret version.
 func (client *apiClient) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request) (*types.SecretV2Version, error) {
-	r, err := mapRestErr(client.inner.PutSecretVersionV2WithResponse(ctx, okmsId, path, version, body))
+	r, err := mapRestErr(client.inner.PutSecretVersionV2WithResponse(ctx, okmsId, path, version, nil, body))
 	if err != nil {
 		return nil, err
 	}
