@@ -70,8 +70,8 @@ type ServiceKeyApi interface {
 	// CreateImportServiceKey is used to either generate a new key securely in the KMS, or to import a plain key into the KMS domain.
 	CreateImportServiceKey(ctx context.Context, okmsId uuid.UUID, format *types.KeyFormats, body types.CreateImportServiceKeyRequest) (*types.GetServiceKeyResponse, error)
 	// DeleteServiceKey deletes a deactivated service key. The key cannot be recovered after deletion.
-	// It will fail if the key is not deactivated.
-	DeleteServiceKey(ctx context.Context, okmsId, keyId uuid.UUID) error
+	// It will fail if the key is not deactivated, or if OVHcloud services use it, unless [WithForce] is given.
+	DeleteServiceKey(ctx context.Context, okmsId, keyId uuid.UUID, opts ...RequestOption) error
 	// GetServiceKey returns a key metadata. If format is not nil, then the public key material is also returned.
 	GetServiceKey(ctx context.Context, okmsId, keyId uuid.UUID, format *types.KeyFormats) (*types.GetServiceKeyResponse, error)
 	// GetWrappedServiceKey exports the key material of the service key `keyId` in wrapped (encrypted) form. The key material is
@@ -92,8 +92,8 @@ type SecretApi interface {
 	GetSecretsMetadata(ctx context.Context, okmsId uuid.UUID, path string, list bool) (*types.GetMetadataResponse, error)
 	// PatchSecretMetadata updates secret metadata.
 	PatchSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string, body types.SecretUpdatableMetadata) error
-	// DeleteSecretMetadata deletes secret metadata and all versions.
-	DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string) error
+	// DeleteSecretMetadata deletes secret metadata and all versions. Use [WithForce] if OVHcloud services use the secret.
+	DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error
 	// PostSecretMetadata updates secret metadata.
 	PostSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string, body types.SecretUpdatableMetadata) error
 
@@ -106,16 +106,19 @@ type SecretApi interface {
 	GetSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, version *uint32) (*types.GetSecretResponse, error)
 	// GetSecretSubkeys returns secret subkeys.
 	GetSecretSubkeys(ctx context.Context, okmsId uuid.UUID, path string, depth, version *uint32) (*types.GetSecretSubkeysResponse, error)
-	// PostSecretRequest creates or updates a secret.
-	PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest) (*types.PostSecretResponse, error)
+	// PostSecretRequest creates or updates a secret. Use [WithForce] if OVHcloud services use the secret.
+	PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest, opts ...RequestOption) (*types.PostSecretResponse, error)
 	// PatchSecretRequest patches a secret.
 	PatchSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest) (*types.PatchSecretResponse, error)
 	// DeleteSecretRequest deletes the latest version of a secret. This marks the version as deleted but the underlying data will not be removed.
-	DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string) error
+	// Use [WithForce] if OVHcloud services use the version.
+	DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error
 	// DeleteSecretVersions deletes the specified secret version. This marks the versions as deleted but the underlying data will not be removed.
-	DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error
+	// Use [WithForce] if OVHcloud services use the versions.
+	DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...RequestOption) error
 	// PutSecretDestroy permanently removes the data of the specified versions from the secrets store.
-	PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error
+	// Use [WithForce] if OVHcloud services use the versions.
+	PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...RequestOption) error
 	// PostSecretUndelete undeletes the data of the specified versions. The versions will no longer be marked as deleted.
 	PostSecretUndelete(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error
 }
@@ -125,21 +128,22 @@ type SecretApiV2 interface {
 	ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error)
 	// PostSecretV2 creates a new secret with metadata.
 	PostSecretV2(ctx context.Context, okmsId uuid.UUID, body types.PostSecretV2Request) (*types.PostSecretV2Response, error)
-	// DeleteSecretV2 deletes a secret and all its versions.
-	DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string) error
+	// DeleteSecretV2 deletes a secret and all its versions. Use [WithForce] if OVHcloud services use the secret.
+	DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error
 	// GetSecretV2 returns a secret and its metadata. If the version is not specified, the current version is returned.
 	GetSecretV2(ctx context.Context, okmsId uuid.UUID, path string, version *uint32, includeData *bool) (*types.GetSecretV2Response, error)
 	// PutSecretV2 updates a secret. If the secret data is updated, a new version will be created.
-	PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request) (*types.PutSecretV2Response, error)
+	// Use [WithForce] if OVHcloud services use the secret.
+	PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request, opts ...RequestOption) (*types.PutSecretV2Response, error)
 
 	// ListSecretVersionV2 returns the versions of a secret.
 	ListSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, pageSize *uint32, pageCursor *string) (*types.ListSecretVersionV2ResponseWithPagination, error)
-	// PostSecretVersionV2 creates a new secret version.
-	PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request) (*types.SecretV2Version, error)
+	// PostSecretVersionV2 creates a new secret version. Use [WithForce] if OVHcloud services use the secret.
+	PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request, opts ...RequestOption) (*types.SecretV2Version, error)
 	// GetSecretVersionV2 returns a secret version.
 	GetSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, includeData *bool) (*types.SecretV2Version, error)
-	// Updates the status of a secret version.
-	PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request) (*types.SecretV2Version, error)
+	// Updates the status of a secret version. Use [WithForce] if OVHcloud services use the version.
+	PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request, opts ...RequestOption) (*types.SecretV2Version, error)
 
 	// GetSecretConfigV2 returns the default secrets configuration.
 	GetSecretConfigV2(ctx context.Context, okmsId uuid.UUID) (*types.GetSecretConfigV2Response, error)

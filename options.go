@@ -47,3 +47,36 @@ func WithKeyType(keyType types.KeyTypes) ServiceKeyOption {
 		req.Type = utils.PtrTo(keyType)
 	}
 }
+
+// RequestOption configures a single call of the high-level API methods that accept it.
+type RequestOption = types.RequestOption
+
+// WithForce sends force=true, so that the KMS proceeds even when OVHcloud services use the
+// service key, the secret or the secret version. Their dependencies on it are removed.
+// Without it, such a request is refused with OBJECT_IN_USE.
+//
+// It applies to the deletes and writes guarded by the KMS: [ServiceKeyApi.DeleteServiceKey],
+// [SecretApiV2.DeleteSecretV2], [SecretApiV2.PutSecretV2], [SecretApiV2.PostSecretVersionV2],
+// [SecretApiV2.PutSecretVersionV2], and on the Vault-compatible API (where it is a KMS
+// extension) [SecretApi.PostSecretRequest], [SecretApi.DeleteSecretRequest],
+// [SecretApi.DeleteSecretVersions], [SecretApi.PutSecretDestroy] and [SecretApi.DeleteSecretMetadata].
+func WithForce() RequestOption {
+	return func(o *types.RequestOptions) {
+		o.Force = true
+	}
+}
+
+// forceParam returns the value of the force query parameter for the given options:
+// a pointer to true with [WithForce], nil otherwise, so that the parameter is not sent at all.
+func forceParam(opts []RequestOption) *bool {
+	var o types.RequestOptions
+	for _, opt := range opts {
+		if opt != nil {
+			opt(&o)
+		}
+	}
+	if !o.Force {
+		return nil
+	}
+	return utils.PtrTo(true)
+}

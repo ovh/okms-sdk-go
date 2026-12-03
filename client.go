@@ -516,8 +516,12 @@ func (client *apiClient) DeactivateServiceKey(ctx context.Context, okmsId, keyId
 
 // DeleteServiceKey deletes a deactivated service key. The key cannot be recovered after deletion.
 // It will fail if the key is not deactivated.
-func (client *apiClient) DeleteServiceKey(ctx context.Context, okmsId, keyId uuid.UUID) error {
-	_, err := mapRestErr(client.inner.DeleteServiceKeyWithResponse(ctx, okmsId, keyId, nil))
+func (client *apiClient) DeleteServiceKey(ctx context.Context, okmsId, keyId uuid.UUID, opts ...RequestOption) error {
+	var params *types.DeleteServiceKeyParams
+	if force := forceParam(opts); force != nil {
+		params = &types.DeleteServiceKeyParams{Force: force}
+	}
+	_, err := mapRestErr(client.inner.DeleteServiceKeyWithResponse(ctx, okmsId, keyId, params))
 	return err
 }
 
@@ -612,20 +616,32 @@ func (client *apiClient) Verify(ctx context.Context, okmsId, keyId uuid.UUID, al
 }
 
 // DeleteSecretMetadata deletes secret metadata and all versions.
-func (client *apiClient) DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretMetadataWithResponse(ctx, okmsId, path, nil))
+func (client *apiClient) DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error {
+	var params *types.DeleteSecretMetadataParams
+	if force := forceParam(opts); force != nil {
+		params = &types.DeleteSecretMetadataParams{Force: force}
+	}
+	_, err := mapRestErr(client.inner.DeleteSecretMetadataWithResponse(ctx, okmsId, path, params))
 	return err
 }
 
 // DeleteSecretRequest deletes the latest version of a secret. This marks the version as deleted but the underlying data will not be removed.
-func (client *apiClient) DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretRequestWithResponse(ctx, okmsId, path, nil))
+func (client *apiClient) DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error {
+	var params *types.DeleteSecretRequestParams
+	if force := forceParam(opts); force != nil {
+		params = &types.DeleteSecretRequestParams{Force: force}
+	}
+	_, err := mapRestErr(client.inner.DeleteSecretRequestWithResponse(ctx, okmsId, path, params))
 	return err
 }
 
 // DeleteSecretVersions deletes the specified secret version. This marks the versions as deleted but the underlying data will not be removed.
-func (client *apiClient) DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	_, err := mapRestErr(client.inner.DeleteSecretVersionsWithResponse(ctx, okmsId, path, nil, types.SecretVersionsRequest{Versions: versions}))
+func (client *apiClient) DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...RequestOption) error {
+	var params *types.DeleteSecretVersionsParams
+	if force := forceParam(opts); force != nil {
+		params = &types.DeleteSecretVersionsParams{Force: force}
+	}
+	_, err := mapRestErr(client.inner.DeleteSecretVersionsWithResponse(ctx, okmsId, path, params, types.SecretVersionsRequest{Versions: versions}))
 	return err
 }
 
@@ -687,8 +703,12 @@ func (client *apiClient) PostSecretConfig(ctx context.Context, okmsId uuid.UUID,
 }
 
 // PutSecretDestroy permanently removes the data of the specified versions from the secrets store.
-func (client *apiClient) PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	_, err := mapRestErr(client.inner.PutSecretDestroyWithResponse(ctx, okmsId, path, nil, types.SecretVersionsRequest{Versions: versions}))
+func (client *apiClient) PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...RequestOption) error {
+	var params *types.PutSecretDestroyParams
+	if force := forceParam(opts); force != nil {
+		params = &types.PutSecretDestroyParams{Force: force}
+	}
+	_, err := mapRestErr(client.inner.PutSecretDestroyWithResponse(ctx, okmsId, path, params, types.SecretVersionsRequest{Versions: versions}))
 	return err
 }
 
@@ -699,8 +719,12 @@ func (client *apiClient) PostSecretMetadata(ctx context.Context, okmsId uuid.UUI
 }
 
 // PostSecretRequest creates or updates a secret.
-func (client *apiClient) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest) (*types.PostSecretResponse, error) {
-	r, err := mapRestErr(client.inner.PostSecretRequestWithResponse(ctx, okmsId, path, nil, body))
+func (client *apiClient) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest, opts ...RequestOption) (*types.PostSecretResponse, error) {
+	var params *types.PostSecretRequestParams
+	if force := forceParam(opts); force != nil {
+		params = &types.PostSecretRequestParams{Force: force}
+	}
+	r, err := mapRestErr(client.inner.PostSecretRequestWithResponse(ctx, okmsId, path, params, body))
 	if err != nil {
 		return nil, err
 	}
@@ -738,8 +762,12 @@ func (client *apiClient) PostSecretV2(ctx context.Context, okmsId uuid.UUID, bod
 }
 
 // DeleteSecretV2 deletes a secret and all its versions.
-func (client *apiClient) DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string) error {
-	_, err := mapRestErr(client.inner.DeleteSecretV2WithResponse(ctx, okmsId, path, nil))
+func (client *apiClient) DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string, opts ...RequestOption) error {
+	var params *types.DeleteSecretV2Params
+	if force := forceParam(opts); force != nil {
+		params = &types.DeleteSecretV2Params{Force: force}
+	}
+	_, err := mapRestErr(client.inner.DeleteSecretV2WithResponse(ctx, okmsId, path, params))
 	return err
 }
 
@@ -753,8 +781,8 @@ func (client *apiClient) GetSecretV2(ctx context.Context, okmsId uuid.UUID, path
 }
 
 // PutSecretV2 updates a secret. If the secret data is updated, a new version will be created.
-func (client *apiClient) PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request) (*types.PutSecretV2Response, error) {
-	r, err := mapRestErr(client.inner.PutSecretV2WithResponse(ctx, okmsId, path, &types.PutSecretV2Params{Cas: cas}, body))
+func (client *apiClient) PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request, opts ...RequestOption) (*types.PutSecretV2Response, error) {
+	r, err := mapRestErr(client.inner.PutSecretV2WithResponse(ctx, okmsId, path, &types.PutSecretV2Params{Cas: cas, Force: forceParam(opts)}, body))
 	if err != nil {
 		return nil, err
 	}
@@ -776,8 +804,8 @@ func (client *apiClient) ListSecretVersionV2(ctx context.Context, okmsId uuid.UU
 }
 
 // PostSecretVersionV2 creates a new secret version.
-func (client *apiClient) PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request) (*types.SecretV2Version, error) {
-	r, err := mapRestErr(client.inner.PostSecretVersionV2WithResponse(ctx, okmsId, path, &types.PostSecretVersionV2Params{Cas: cas}, body))
+func (client *apiClient) PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request, opts ...RequestOption) (*types.SecretV2Version, error) {
+	r, err := mapRestErr(client.inner.PostSecretVersionV2WithResponse(ctx, okmsId, path, &types.PostSecretVersionV2Params{Cas: cas, Force: forceParam(opts)}, body))
 	if err != nil {
 		return nil, err
 	}
@@ -794,8 +822,12 @@ func (client *apiClient) GetSecretVersionV2(ctx context.Context, okmsId uuid.UUI
 }
 
 // Updates the status of a secret version.
-func (client *apiClient) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request) (*types.SecretV2Version, error) {
-	r, err := mapRestErr(client.inner.PutSecretVersionV2WithResponse(ctx, okmsId, path, version, nil, body))
+func (client *apiClient) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request, opts ...RequestOption) (*types.SecretV2Version, error) {
+	var params *types.PutSecretVersionV2Params
+	if force := forceParam(opts); force != nil {
+		params = &types.PutSecretVersionV2Params{Force: force}
+	}
+	r, err := mapRestErr(client.inner.PutSecretVersionV2WithResponse(ctx, okmsId, path, version, params, body))
 	if err != nil {
 		return nil, err
 	}
