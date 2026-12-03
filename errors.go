@@ -53,16 +53,23 @@ const (
 	MinorGeneral Minor = iota + 1
 )
 
+// CCM minor components. The values mirror the KMS CCM LoggingComponents enum
+// and are explicit so that they cannot shift when an entry is added or removed.
 const (
-	MinorCCMIAM Minor = iota + 2
-	MinorCCMDomain
-	MinorCCMDskManager
-	MinorCCMSecretManager
-	MinorCCMMobManager
-	MinorCCMAdminProvider
-	MinorCCMAdminAuthProvider
-	MinorCCMUserAuthProvider
-	MinorCCMSsmProvider
+	MinorCCMIAM               Minor = 2
+	MinorCCMDomain            Minor = 3
+	MinorCCMDskManager        Minor = 4
+	MinorCCMSecretManager     Minor = 5
+	MinorCCMMobManager        Minor = 6
+	MinorCCMAdminProvider     Minor = 7
+	MinorCCMAdminAuthProvider Minor = 8
+	MinorCCMSsmProvider       Minor = 9
+	MinorCCMUsageManager      Minor = 10
+
+	// MinorCCMUserAuthProvider keeps its former value, 9, so existing comparisons behave as before.
+	//
+	// Deprecated: the KMS has no User Auth provider component: 9 is the SSM provider. Use MinorCCMSsmProvider.
+	MinorCCMUserAuthProvider = MinorCCMSsmProvider
 )
 
 const (
@@ -108,8 +115,8 @@ var minorStr = map[Major]map[Minor]string{
 		MinorCCMMobManager:        "MOB Manager",
 		MinorCCMAdminProvider:     "Admin Provider",
 		MinorCCMAdminAuthProvider: "Admin Auth Provider",
-		MinorCCMUserAuthProvider:  "User Auth provider",
 		MinorCCMSsmProvider:       "SSM Provider",
+		MinorCCMUsageManager:      "Usage Manager",
 	},
 	MajorDB: {
 		MinorDBFile:           "File System DB",
