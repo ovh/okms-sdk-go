@@ -62,7 +62,7 @@ const (
 	MinorCCMSecretManager     Minor = 5
 	MinorCCMMobManager        Minor = 6
 	MinorCCMAdminProvider     Minor = 7
-	MinorCCMAdminAuthProvider Minor = 8
+	MinorCCMAdminAuthProvider Minor = 8 // C# AuthCertProvider
 	MinorCCMSsmProvider       Minor = 9
 	MinorCCMUsageManager      Minor = 10
 
