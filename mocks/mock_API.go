@@ -305,17 +305,24 @@ func (_c *APIMock_DecryptDataKey_Call) RunAndReturn(run func(context.Context, uu
 	return _c
 }
 
-// DeleteSecretMetadata provides a mock function with given fields: ctx, okmsId, path
-func (_m *APIMock) DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string) error {
-	ret := _m.Called(ctx, okmsId, path)
+// DeleteSecretMetadata provides a mock function with given fields: ctx, okmsId, path, opts
+func (_m *APIMock) DeleteSecretMetadata(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DeleteSecretMetadata")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string) error); ok {
-		r0 = rf(ctx, okmsId, path)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, path, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -332,13 +339,21 @@ type APIMock_DeleteSecretMetadata_Call struct {
 //   - ctx context.Context
 //   - okmsId uuid.UUID
 //   - path string
-func (_e *APIMock_Expecter) DeleteSecretMetadata(ctx interface{}, okmsId interface{}, path interface{}) *APIMock_DeleteSecretMetadata_Call {
-	return &APIMock_DeleteSecretMetadata_Call{Call: _e.mock.On("DeleteSecretMetadata", ctx, okmsId, path)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) DeleteSecretMetadata(ctx interface{}, okmsId interface{}, path interface{}, opts ...interface{}) *APIMock_DeleteSecretMetadata_Call {
+	return &APIMock_DeleteSecretMetadata_Call{Call: _e.mock.On("DeleteSecretMetadata",
+		append([]interface{}{ctx, okmsId, path}, opts...)...)}
 }
 
-func (_c *APIMock_DeleteSecretMetadata_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string)) *APIMock_DeleteSecretMetadata_Call {
+func (_c *APIMock_DeleteSecretMetadata_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption)) *APIMock_DeleteSecretMetadata_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string))
+		variadicArgs := make([]types.RequestOption, len(args)-3)
+		for i, a := range args[3:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), variadicArgs...)
 	})
 	return _c
 }
@@ -348,22 +363,29 @@ func (_c *APIMock_DeleteSecretMetadata_Call) Return(_a0 error) *APIMock_DeleteSe
 	return _c
 }
 
-func (_c *APIMock_DeleteSecretMetadata_Call) RunAndReturn(run func(context.Context, uuid.UUID, string) error) *APIMock_DeleteSecretMetadata_Call {
+func (_c *APIMock_DeleteSecretMetadata_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, ...types.RequestOption) error) *APIMock_DeleteSecretMetadata_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// DeleteSecretRequest provides a mock function with given fields: ctx, okmsId, path
-func (_m *APIMock) DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string) error {
-	ret := _m.Called(ctx, okmsId, path)
+// DeleteSecretRequest provides a mock function with given fields: ctx, okmsId, path, opts
+func (_m *APIMock) DeleteSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DeleteSecretRequest")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string) error); ok {
-		r0 = rf(ctx, okmsId, path)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, path, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -380,13 +402,21 @@ type APIMock_DeleteSecretRequest_Call struct {
 //   - ctx context.Context
 //   - okmsId uuid.UUID
 //   - path string
-func (_e *APIMock_Expecter) DeleteSecretRequest(ctx interface{}, okmsId interface{}, path interface{}) *APIMock_DeleteSecretRequest_Call {
-	return &APIMock_DeleteSecretRequest_Call{Call: _e.mock.On("DeleteSecretRequest", ctx, okmsId, path)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) DeleteSecretRequest(ctx interface{}, okmsId interface{}, path interface{}, opts ...interface{}) *APIMock_DeleteSecretRequest_Call {
+	return &APIMock_DeleteSecretRequest_Call{Call: _e.mock.On("DeleteSecretRequest",
+		append([]interface{}{ctx, okmsId, path}, opts...)...)}
 }
 
-func (_c *APIMock_DeleteSecretRequest_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string)) *APIMock_DeleteSecretRequest_Call {
+func (_c *APIMock_DeleteSecretRequest_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption)) *APIMock_DeleteSecretRequest_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string))
+		variadicArgs := make([]types.RequestOption, len(args)-3)
+		for i, a := range args[3:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), variadicArgs...)
 	})
 	return _c
 }
@@ -396,22 +426,29 @@ func (_c *APIMock_DeleteSecretRequest_Call) Return(_a0 error) *APIMock_DeleteSec
 	return _c
 }
 
-func (_c *APIMock_DeleteSecretRequest_Call) RunAndReturn(run func(context.Context, uuid.UUID, string) error) *APIMock_DeleteSecretRequest_Call {
+func (_c *APIMock_DeleteSecretRequest_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, ...types.RequestOption) error) *APIMock_DeleteSecretRequest_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// DeleteSecretV2 provides a mock function with given fields: ctx, okmsId, path
-func (_m *APIMock) DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string) error {
-	ret := _m.Called(ctx, okmsId, path)
+// DeleteSecretV2 provides a mock function with given fields: ctx, okmsId, path, opts
+func (_m *APIMock) DeleteSecretV2(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DeleteSecretV2")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string) error); ok {
-		r0 = rf(ctx, okmsId, path)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, path, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -428,13 +465,21 @@ type APIMock_DeleteSecretV2_Call struct {
 //   - ctx context.Context
 //   - okmsId uuid.UUID
 //   - path string
-func (_e *APIMock_Expecter) DeleteSecretV2(ctx interface{}, okmsId interface{}, path interface{}) *APIMock_DeleteSecretV2_Call {
-	return &APIMock_DeleteSecretV2_Call{Call: _e.mock.On("DeleteSecretV2", ctx, okmsId, path)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) DeleteSecretV2(ctx interface{}, okmsId interface{}, path interface{}, opts ...interface{}) *APIMock_DeleteSecretV2_Call {
+	return &APIMock_DeleteSecretV2_Call{Call: _e.mock.On("DeleteSecretV2",
+		append([]interface{}{ctx, okmsId, path}, opts...)...)}
 }
 
-func (_c *APIMock_DeleteSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string)) *APIMock_DeleteSecretV2_Call {
+func (_c *APIMock_DeleteSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, opts ...types.RequestOption)) *APIMock_DeleteSecretV2_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string))
+		variadicArgs := make([]types.RequestOption, len(args)-3)
+		for i, a := range args[3:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), variadicArgs...)
 	})
 	return _c
 }
@@ -444,22 +489,29 @@ func (_c *APIMock_DeleteSecretV2_Call) Return(_a0 error) *APIMock_DeleteSecretV2
 	return _c
 }
 
-func (_c *APIMock_DeleteSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string) error) *APIMock_DeleteSecretV2_Call {
+func (_c *APIMock_DeleteSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, ...types.RequestOption) error) *APIMock_DeleteSecretV2_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// DeleteSecretVersions provides a mock function with given fields: ctx, okmsId, path, versions
-func (_m *APIMock) DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	ret := _m.Called(ctx, okmsId, path, versions)
+// DeleteSecretVersions provides a mock function with given fields: ctx, okmsId, path, versions, opts
+func (_m *APIMock) DeleteSecretVersions(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, versions)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DeleteSecretVersions")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, []uint32) error); ok {
-		r0 = rf(ctx, okmsId, path, versions)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, []uint32, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, path, versions, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -477,13 +529,21 @@ type APIMock_DeleteSecretVersions_Call struct {
 //   - okmsId uuid.UUID
 //   - path string
 //   - versions []uint32
-func (_e *APIMock_Expecter) DeleteSecretVersions(ctx interface{}, okmsId interface{}, path interface{}, versions interface{}) *APIMock_DeleteSecretVersions_Call {
-	return &APIMock_DeleteSecretVersions_Call{Call: _e.mock.On("DeleteSecretVersions", ctx, okmsId, path, versions)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) DeleteSecretVersions(ctx interface{}, okmsId interface{}, path interface{}, versions interface{}, opts ...interface{}) *APIMock_DeleteSecretVersions_Call {
+	return &APIMock_DeleteSecretVersions_Call{Call: _e.mock.On("DeleteSecretVersions",
+		append([]interface{}{ctx, okmsId, path, versions}, opts...)...)}
 }
 
-func (_c *APIMock_DeleteSecretVersions_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32)) *APIMock_DeleteSecretVersions_Call {
+func (_c *APIMock_DeleteSecretVersions_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...types.RequestOption)) *APIMock_DeleteSecretVersions_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].([]uint32))
+		variadicArgs := make([]types.RequestOption, len(args)-4)
+		for i, a := range args[4:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].([]uint32), variadicArgs...)
 	})
 	return _c
 }
@@ -493,22 +553,29 @@ func (_c *APIMock_DeleteSecretVersions_Call) Return(_a0 error) *APIMock_DeleteSe
 	return _c
 }
 
-func (_c *APIMock_DeleteSecretVersions_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, []uint32) error) *APIMock_DeleteSecretVersions_Call {
+func (_c *APIMock_DeleteSecretVersions_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, []uint32, ...types.RequestOption) error) *APIMock_DeleteSecretVersions_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// DeleteServiceKey provides a mock function with given fields: ctx, okmsId, keyId
-func (_m *APIMock) DeleteServiceKey(ctx context.Context, okmsId uuid.UUID, keyId uuid.UUID) error {
-	ret := _m.Called(ctx, okmsId, keyId)
+// DeleteServiceKey provides a mock function with given fields: ctx, okmsId, keyId, opts
+func (_m *APIMock) DeleteServiceKey(ctx context.Context, okmsId uuid.UUID, keyId uuid.UUID, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, keyId)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for DeleteServiceKey")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, uuid.UUID) error); ok {
-		r0 = rf(ctx, okmsId, keyId)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, uuid.UUID, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, keyId, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -525,13 +592,21 @@ type APIMock_DeleteServiceKey_Call struct {
 //   - ctx context.Context
 //   - okmsId uuid.UUID
 //   - keyId uuid.UUID
-func (_e *APIMock_Expecter) DeleteServiceKey(ctx interface{}, okmsId interface{}, keyId interface{}) *APIMock_DeleteServiceKey_Call {
-	return &APIMock_DeleteServiceKey_Call{Call: _e.mock.On("DeleteServiceKey", ctx, okmsId, keyId)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) DeleteServiceKey(ctx interface{}, okmsId interface{}, keyId interface{}, opts ...interface{}) *APIMock_DeleteServiceKey_Call {
+	return &APIMock_DeleteServiceKey_Call{Call: _e.mock.On("DeleteServiceKey",
+		append([]interface{}{ctx, okmsId, keyId}, opts...)...)}
 }
 
-func (_c *APIMock_DeleteServiceKey_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, keyId uuid.UUID)) *APIMock_DeleteServiceKey_Call {
+func (_c *APIMock_DeleteServiceKey_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, keyId uuid.UUID, opts ...types.RequestOption)) *APIMock_DeleteServiceKey_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(uuid.UUID))
+		variadicArgs := make([]types.RequestOption, len(args)-3)
+		for i, a := range args[3:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(uuid.UUID), variadicArgs...)
 	})
 	return _c
 }
@@ -541,7 +616,7 @@ func (_c *APIMock_DeleteServiceKey_Call) Return(_a0 error) *APIMock_DeleteServic
 	return _c
 }
 
-func (_c *APIMock_DeleteServiceKey_Call) RunAndReturn(run func(context.Context, uuid.UUID, uuid.UUID) error) *APIMock_DeleteServiceKey_Call {
+func (_c *APIMock_DeleteServiceKey_Call) RunAndReturn(run func(context.Context, uuid.UUID, uuid.UUID, ...types.RequestOption) error) *APIMock_DeleteServiceKey_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1225,6 +1300,66 @@ func (_c *APIMock_GetWrappedServiceKey_Call) RunAndReturn(run func(context.Conte
 	return _c
 }
 
+// ListSecretDependencies provides a mock function with given fields: ctx, okmsId, params
+func (_m *APIMock) ListSecretDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error) {
+	ret := _m.Called(ctx, okmsId, params)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListSecretDependencies")
+	}
+
+	var r0 *types.ListSecretDependencyResponseWithPagination
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error)); ok {
+		return rf(ctx, okmsId, params)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) *types.ListSecretDependencyResponseWithPagination); ok {
+		r0 = rf(ctx, okmsId, params)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*types.ListSecretDependencyResponseWithPagination)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) error); ok {
+		r1 = rf(ctx, okmsId, params)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// APIMock_ListSecretDependencies_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListSecretDependencies'
+type APIMock_ListSecretDependencies_Call struct {
+	*mock.Call
+}
+
+// ListSecretDependencies is a helper method to define mock.On call
+//   - ctx context.Context
+//   - okmsId uuid.UUID
+//   - params *types.ListSecretDependenciesParams
+func (_e *APIMock_Expecter) ListSecretDependencies(ctx interface{}, okmsId interface{}, params interface{}) *APIMock_ListSecretDependencies_Call {
+	return &APIMock_ListSecretDependencies_Call{Call: _e.mock.On("ListSecretDependencies", ctx, okmsId, params)}
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, params *types.ListSecretDependenciesParams)) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*types.ListSecretDependenciesParams))
+	})
+	return _c
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) Return(_a0 *types.ListSecretDependencyResponseWithPagination, _a1 error) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *APIMock_ListSecretDependencies_Call) RunAndReturn(run func(context.Context, uuid.UUID, *types.ListSecretDependenciesParams) (*types.ListSecretDependencyResponseWithPagination, error)) *APIMock_ListSecretDependencies_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ListSecretV2 provides a mock function with given fields: ctx, okmsId, pageSize, pageCursor
 func (_m *APIMock) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error) {
 	ret := _m.Called(ctx, okmsId, pageSize, pageCursor)
@@ -1344,6 +1479,66 @@ func (_c *APIMock_ListSecretVersionV2_Call) Return(_a0 *types.ListSecretVersionV
 }
 
 func (_c *APIMock_ListSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, *string) (*types.ListSecretVersionV2ResponseWithPagination, error)) *APIMock_ListSecretVersionV2_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ListServiceKeyDependencies provides a mock function with given fields: ctx, okmsId, params
+func (_m *APIMock) ListServiceKeyDependencies(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error) {
+	ret := _m.Called(ctx, okmsId, params)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ListServiceKeyDependencies")
+	}
+
+	var r0 *types.ListServiceKeyDependencyResponseWithPagination
+	var r1 error
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error)); ok {
+		return rf(ctx, okmsId, params)
+	}
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) *types.ListServiceKeyDependencyResponseWithPagination); ok {
+		r0 = rf(ctx, okmsId, params)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*types.ListServiceKeyDependencyResponseWithPagination)
+		}
+	}
+
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) error); ok {
+		r1 = rf(ctx, okmsId, params)
+	} else {
+		r1 = ret.Error(1)
+	}
+
+	return r0, r1
+}
+
+// APIMock_ListServiceKeyDependencies_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ListServiceKeyDependencies'
+type APIMock_ListServiceKeyDependencies_Call struct {
+	*mock.Call
+}
+
+// ListServiceKeyDependencies is a helper method to define mock.On call
+//   - ctx context.Context
+//   - okmsId uuid.UUID
+//   - params *types.ListServiceKeyDependenciesParams
+func (_e *APIMock_Expecter) ListServiceKeyDependencies(ctx interface{}, okmsId interface{}, params interface{}) *APIMock_ListServiceKeyDependencies_Call {
+	return &APIMock_ListServiceKeyDependencies_Call{Call: _e.mock.On("ListServiceKeyDependencies", ctx, okmsId, params)}
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, params *types.ListServiceKeyDependenciesParams)) *APIMock_ListServiceKeyDependencies_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*types.ListServiceKeyDependenciesParams))
+	})
+	return _c
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) Return(_a0 *types.ListServiceKeyDependencyResponseWithPagination, _a1 error) *APIMock_ListServiceKeyDependencies_Call {
+	_c.Call.Return(_a0, _a1)
+	return _c
+}
+
+func (_c *APIMock_ListServiceKeyDependencies_Call) RunAndReturn(run func(context.Context, uuid.UUID, *types.ListServiceKeyDependenciesParams) (*types.ListServiceKeyDependencyResponseWithPagination, error)) *APIMock_ListServiceKeyDependencies_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1617,9 +1812,16 @@ func (_c *APIMock_PostSecretMetadata_Call) RunAndReturn(run func(context.Context
 	return _c
 }
 
-// PostSecretRequest provides a mock function with given fields: ctx, okmsId, path, body
-func (_m *APIMock) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest) (*types.PostSecretResponse, error) {
-	ret := _m.Called(ctx, okmsId, path, body)
+// PostSecretRequest provides a mock function with given fields: ctx, okmsId, path, body, opts
+func (_m *APIMock) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest, opts ...types.RequestOption) (*types.PostSecretResponse, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, body)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PostSecretRequest")
@@ -1627,19 +1829,19 @@ func (_m *APIMock) PostSecretRequest(ctx context.Context, okmsId uuid.UUID, path
 
 	var r0 *types.PostSecretResponse
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, types.PostSecretRequest) (*types.PostSecretResponse, error)); ok {
-		return rf(ctx, okmsId, path, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, types.PostSecretRequest, ...types.RequestOption) (*types.PostSecretResponse, error)); ok {
+		return rf(ctx, okmsId, path, body, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, types.PostSecretRequest) *types.PostSecretResponse); ok {
-		r0 = rf(ctx, okmsId, path, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, types.PostSecretRequest, ...types.RequestOption) *types.PostSecretResponse); ok {
+		r0 = rf(ctx, okmsId, path, body, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.PostSecretResponse)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, types.PostSecretRequest) error); ok {
-		r1 = rf(ctx, okmsId, path, body)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, types.PostSecretRequest, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, path, body, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -1657,13 +1859,21 @@ type APIMock_PostSecretRequest_Call struct {
 //   - okmsId uuid.UUID
 //   - path string
 //   - body types.PostSecretRequest
-func (_e *APIMock_Expecter) PostSecretRequest(ctx interface{}, okmsId interface{}, path interface{}, body interface{}) *APIMock_PostSecretRequest_Call {
-	return &APIMock_PostSecretRequest_Call{Call: _e.mock.On("PostSecretRequest", ctx, okmsId, path, body)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) PostSecretRequest(ctx interface{}, okmsId interface{}, path interface{}, body interface{}, opts ...interface{}) *APIMock_PostSecretRequest_Call {
+	return &APIMock_PostSecretRequest_Call{Call: _e.mock.On("PostSecretRequest",
+		append([]interface{}{ctx, okmsId, path, body}, opts...)...)}
 }
 
-func (_c *APIMock_PostSecretRequest_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest)) *APIMock_PostSecretRequest_Call {
+func (_c *APIMock_PostSecretRequest_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, body types.PostSecretRequest, opts ...types.RequestOption)) *APIMock_PostSecretRequest_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(types.PostSecretRequest))
+		variadicArgs := make([]types.RequestOption, len(args)-4)
+		for i, a := range args[4:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(types.PostSecretRequest), variadicArgs...)
 	})
 	return _c
 }
@@ -1673,7 +1883,7 @@ func (_c *APIMock_PostSecretRequest_Call) Return(_a0 *types.PostSecretResponse, 
 	return _c
 }
 
-func (_c *APIMock_PostSecretRequest_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, types.PostSecretRequest) (*types.PostSecretResponse, error)) *APIMock_PostSecretRequest_Call {
+func (_c *APIMock_PostSecretRequest_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, types.PostSecretRequest, ...types.RequestOption) (*types.PostSecretResponse, error)) *APIMock_PostSecretRequest_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1787,9 +1997,16 @@ func (_c *APIMock_PostSecretV2_Call) RunAndReturn(run func(context.Context, uuid
 	return _c
 }
 
-// PostSecretVersionV2 provides a mock function with given fields: ctx, okmsId, path, cas, body
-func (_m *APIMock) PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request) (*types.SecretV2Version, error) {
-	ret := _m.Called(ctx, okmsId, path, cas, body)
+// PostSecretVersionV2 provides a mock function with given fields: ctx, okmsId, path, cas, body, opts
+func (_m *APIMock) PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request, opts ...types.RequestOption) (*types.SecretV2Version, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, cas, body)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PostSecretVersionV2")
@@ -1797,19 +2014,19 @@ func (_m *APIMock) PostSecretVersionV2(ctx context.Context, okmsId uuid.UUID, pa
 
 	var r0 *types.SecretV2Version
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request) (*types.SecretV2Version, error)); ok {
-		return rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request, ...types.RequestOption) (*types.SecretV2Version, error)); ok {
+		return rf(ctx, okmsId, path, cas, body, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request) *types.SecretV2Version); ok {
-		r0 = rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request, ...types.RequestOption) *types.SecretV2Version); ok {
+		r0 = rf(ctx, okmsId, path, cas, body, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.SecretV2Version)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request) error); ok {
-		r1 = rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, path, cas, body, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -1828,13 +2045,21 @@ type APIMock_PostSecretVersionV2_Call struct {
 //   - path string
 //   - cas *uint32
 //   - body types.PostSecretVersionV2Request
-func (_e *APIMock_Expecter) PostSecretVersionV2(ctx interface{}, okmsId interface{}, path interface{}, cas interface{}, body interface{}) *APIMock_PostSecretVersionV2_Call {
-	return &APIMock_PostSecretVersionV2_Call{Call: _e.mock.On("PostSecretVersionV2", ctx, okmsId, path, cas, body)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) PostSecretVersionV2(ctx interface{}, okmsId interface{}, path interface{}, cas interface{}, body interface{}, opts ...interface{}) *APIMock_PostSecretVersionV2_Call {
+	return &APIMock_PostSecretVersionV2_Call{Call: _e.mock.On("PostSecretVersionV2",
+		append([]interface{}{ctx, okmsId, path, cas, body}, opts...)...)}
 }
 
-func (_c *APIMock_PostSecretVersionV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request)) *APIMock_PostSecretVersionV2_Call {
+func (_c *APIMock_PostSecretVersionV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PostSecretVersionV2Request, opts ...types.RequestOption)) *APIMock_PostSecretVersionV2_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(*uint32), args[4].(types.PostSecretVersionV2Request))
+		variadicArgs := make([]types.RequestOption, len(args)-5)
+		for i, a := range args[5:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(*uint32), args[4].(types.PostSecretVersionV2Request), variadicArgs...)
 	})
 	return _c
 }
@@ -1844,7 +2069,7 @@ func (_c *APIMock_PostSecretVersionV2_Call) Return(_a0 *types.SecretV2Version, _
 	return _c
 }
 
-func (_c *APIMock_PostSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request) (*types.SecretV2Version, error)) *APIMock_PostSecretVersionV2_Call {
+func (_c *APIMock_PostSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, types.PostSecretVersionV2Request, ...types.RequestOption) (*types.SecretV2Version, error)) *APIMock_PostSecretVersionV2_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1909,17 +2134,24 @@ func (_c *APIMock_PutSecretConfigV2_Call) RunAndReturn(run func(context.Context,
 	return _c
 }
 
-// PutSecretDestroy provides a mock function with given fields: ctx, okmsId, path, versions
-func (_m *APIMock) PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32) error {
-	ret := _m.Called(ctx, okmsId, path, versions)
+// PutSecretDestroy provides a mock function with given fields: ctx, okmsId, path, versions, opts
+func (_m *APIMock) PutSecretDestroy(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...types.RequestOption) error {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, versions)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PutSecretDestroy")
 	}
 
 	var r0 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, []uint32) error); ok {
-		r0 = rf(ctx, okmsId, path, versions)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, []uint32, ...types.RequestOption) error); ok {
+		r0 = rf(ctx, okmsId, path, versions, opts...)
 	} else {
 		r0 = ret.Error(0)
 	}
@@ -1937,13 +2169,21 @@ type APIMock_PutSecretDestroy_Call struct {
 //   - okmsId uuid.UUID
 //   - path string
 //   - versions []uint32
-func (_e *APIMock_Expecter) PutSecretDestroy(ctx interface{}, okmsId interface{}, path interface{}, versions interface{}) *APIMock_PutSecretDestroy_Call {
-	return &APIMock_PutSecretDestroy_Call{Call: _e.mock.On("PutSecretDestroy", ctx, okmsId, path, versions)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) PutSecretDestroy(ctx interface{}, okmsId interface{}, path interface{}, versions interface{}, opts ...interface{}) *APIMock_PutSecretDestroy_Call {
+	return &APIMock_PutSecretDestroy_Call{Call: _e.mock.On("PutSecretDestroy",
+		append([]interface{}{ctx, okmsId, path, versions}, opts...)...)}
 }
 
-func (_c *APIMock_PutSecretDestroy_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32)) *APIMock_PutSecretDestroy_Call {
+func (_c *APIMock_PutSecretDestroy_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, versions []uint32, opts ...types.RequestOption)) *APIMock_PutSecretDestroy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].([]uint32))
+		variadicArgs := make([]types.RequestOption, len(args)-4)
+		for i, a := range args[4:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].([]uint32), variadicArgs...)
 	})
 	return _c
 }
@@ -1953,14 +2193,21 @@ func (_c *APIMock_PutSecretDestroy_Call) Return(_a0 error) *APIMock_PutSecretDes
 	return _c
 }
 
-func (_c *APIMock_PutSecretDestroy_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, []uint32) error) *APIMock_PutSecretDestroy_Call {
+func (_c *APIMock_PutSecretDestroy_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, []uint32, ...types.RequestOption) error) *APIMock_PutSecretDestroy_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// PutSecretV2 provides a mock function with given fields: ctx, okmsId, path, cas, body
-func (_m *APIMock) PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request) (*types.PutSecretV2Response, error) {
-	ret := _m.Called(ctx, okmsId, path, cas, body)
+// PutSecretV2 provides a mock function with given fields: ctx, okmsId, path, cas, body, opts
+func (_m *APIMock) PutSecretV2(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request, opts ...types.RequestOption) (*types.PutSecretV2Response, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, cas, body)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PutSecretV2")
@@ -1968,19 +2215,19 @@ func (_m *APIMock) PutSecretV2(ctx context.Context, okmsId uuid.UUID, path strin
 
 	var r0 *types.PutSecretV2Response
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request) (*types.PutSecretV2Response, error)); ok {
-		return rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request, ...types.RequestOption) (*types.PutSecretV2Response, error)); ok {
+		return rf(ctx, okmsId, path, cas, body, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request) *types.PutSecretV2Response); ok {
-		r0 = rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request, ...types.RequestOption) *types.PutSecretV2Response); ok {
+		r0 = rf(ctx, okmsId, path, cas, body, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.PutSecretV2Response)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request) error); ok {
-		r1 = rf(ctx, okmsId, path, cas, body)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, path, cas, body, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -1999,13 +2246,21 @@ type APIMock_PutSecretV2_Call struct {
 //   - path string
 //   - cas *uint32
 //   - body types.PutSecretV2Request
-func (_e *APIMock_Expecter) PutSecretV2(ctx interface{}, okmsId interface{}, path interface{}, cas interface{}, body interface{}) *APIMock_PutSecretV2_Call {
-	return &APIMock_PutSecretV2_Call{Call: _e.mock.On("PutSecretV2", ctx, okmsId, path, cas, body)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) PutSecretV2(ctx interface{}, okmsId interface{}, path interface{}, cas interface{}, body interface{}, opts ...interface{}) *APIMock_PutSecretV2_Call {
+	return &APIMock_PutSecretV2_Call{Call: _e.mock.On("PutSecretV2",
+		append([]interface{}{ctx, okmsId, path, cas, body}, opts...)...)}
 }
 
-func (_c *APIMock_PutSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request)) *APIMock_PutSecretV2_Call {
+func (_c *APIMock_PutSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, cas *uint32, body types.PutSecretV2Request, opts ...types.RequestOption)) *APIMock_PutSecretV2_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(*uint32), args[4].(types.PutSecretV2Request))
+		variadicArgs := make([]types.RequestOption, len(args)-5)
+		for i, a := range args[5:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(*uint32), args[4].(types.PutSecretV2Request), variadicArgs...)
 	})
 	return _c
 }
@@ -2015,14 +2270,21 @@ func (_c *APIMock_PutSecretV2_Call) Return(_a0 *types.PutSecretV2Response, _a1 e
 	return _c
 }
 
-func (_c *APIMock_PutSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request) (*types.PutSecretV2Response, error)) *APIMock_PutSecretV2_Call {
+func (_c *APIMock_PutSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, *uint32, types.PutSecretV2Request, ...types.RequestOption) (*types.PutSecretV2Response, error)) *APIMock_PutSecretV2_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// PutSecretVersionV2 provides a mock function with given fields: ctx, okmsId, path, version, body
-func (_m *APIMock) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request) (*types.SecretV2Version, error) {
-	ret := _m.Called(ctx, okmsId, path, version, body)
+// PutSecretVersionV2 provides a mock function with given fields: ctx, okmsId, path, version, body, opts
+func (_m *APIMock) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request, opts ...types.RequestOption) (*types.SecretV2Version, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, path, version, body)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for PutSecretVersionV2")
@@ -2030,19 +2292,19 @@ func (_m *APIMock) PutSecretVersionV2(ctx context.Context, okmsId uuid.UUID, pat
 
 	var r0 *types.SecretV2Version
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request) (*types.SecretV2Version, error)); ok {
-		return rf(ctx, okmsId, path, version, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request, ...types.RequestOption) (*types.SecretV2Version, error)); ok {
+		return rf(ctx, okmsId, path, version, body, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request) *types.SecretV2Version); ok {
-		r0 = rf(ctx, okmsId, path, version, body)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request, ...types.RequestOption) *types.SecretV2Version); ok {
+		r0 = rf(ctx, okmsId, path, version, body, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.SecretV2Version)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request) error); ok {
-		r1 = rf(ctx, okmsId, path, version, body)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, path, version, body, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -2061,13 +2323,21 @@ type APIMock_PutSecretVersionV2_Call struct {
 //   - path string
 //   - version uint32
 //   - body types.PutSecretVersionV2Request
-func (_e *APIMock_Expecter) PutSecretVersionV2(ctx interface{}, okmsId interface{}, path interface{}, version interface{}, body interface{}) *APIMock_PutSecretVersionV2_Call {
-	return &APIMock_PutSecretVersionV2_Call{Call: _e.mock.On("PutSecretVersionV2", ctx, okmsId, path, version, body)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) PutSecretVersionV2(ctx interface{}, okmsId interface{}, path interface{}, version interface{}, body interface{}, opts ...interface{}) *APIMock_PutSecretVersionV2_Call {
+	return &APIMock_PutSecretVersionV2_Call{Call: _e.mock.On("PutSecretVersionV2",
+		append([]interface{}{ctx, okmsId, path, version, body}, opts...)...)}
 }
 
-func (_c *APIMock_PutSecretVersionV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request)) *APIMock_PutSecretVersionV2_Call {
+func (_c *APIMock_PutSecretVersionV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, path string, version uint32, body types.PutSecretVersionV2Request, opts ...types.RequestOption)) *APIMock_PutSecretVersionV2_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(uint32), args[4].(types.PutSecretVersionV2Request))
+		variadicArgs := make([]types.RequestOption, len(args)-5)
+		for i, a := range args[5:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(string), args[3].(uint32), args[4].(types.PutSecretVersionV2Request), variadicArgs...)
 	})
 	return _c
 }
@@ -2077,7 +2347,7 @@ func (_c *APIMock_PutSecretVersionV2_Call) Return(_a0 *types.SecretV2Version, _a
 	return _c
 }
 
-func (_c *APIMock_PutSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request) (*types.SecretV2Version, error)) *APIMock_PutSecretVersionV2_Call {
+func (_c *APIMock_PutSecretVersionV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, string, uint32, types.PutSecretVersionV2Request, ...types.RequestOption) (*types.SecretV2Version, error)) *APIMock_PutSecretVersionV2_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -1,7 +1,7 @@
 openapi: 3.0.1
 info:
   title: OVHcloud KMS REST API
-  version: 2.20.0
+  version: 2.23.0
 paths:
   /api/{okmsId}/v1/servicekey:
     post:
@@ -513,11 +513,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/servicekeyPath'
+        - $ref: '#/components/parameters/force'
       responses:
         '204':
           description: Service key is deleted
         '400':
-          description: Bad request error.
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -575,8 +576,9 @@ paths:
           description: >-
             ID of the transport (wrapping) key. When present, triggers
             wrapped-export mode: key material is encrypted with this key and
-            returned in `wrappedKeys`. Must reference a SOFTWARE key in the same
-            domain that has the `wrapKey` usage.
+            returned in `wrappedKeys`. Must reference a SOFTWARE or HSM key in the same
+            domain that has the `wrapKey` usage. When the key to export is an HSM
+            key, the transport key must also be an HSM key.
           required: false
           schema:
             type: string
@@ -858,6 +860,73 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/{okmsId}/v1/serviceKeyDependency:
+    get:
+      tags:
+        - Service Key API
+      summary: List the OVHcloud services that provide or use the domain's service keys
+      description: |
+        Only keys with at least one dependency are listed.
+
+        |  Action IAM      | Description |
+        | ---------------- | ------------|
+        | okms:apikms:serviceKeyDependency/get | Required to use this operation |
+      operationId: ListServiceKeyDependencies
+      parameters:
+        - $ref: '#/components/parameters/okmsId'
+        - $ref: '#/components/parameters/paginationSize'
+        - $ref: '#/components/parameters/paginationCursor'
+        - name: keyId
+          in: query
+          description: Only this key
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - $ref: '#/components/parameters/dependencyUrnFilter'
+        - $ref: '#/components/parameters/dependencyTypeFilter'
+      responses:
+        '200':
+          description: Dependencies of the domain's service keys
+          headers:
+            X-Pagination-Cursor-Next:
+              description: continuation token if list is not complete.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListServiceKeyDependencyResponse'
+        '400':
+          description: Bad request error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /api/{okmsId}/v1/random:
     get:
       tags:
@@ -1112,6 +1181,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
         - name: cas
           in: query
           description: >-
@@ -1140,7 +1210,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PutSecretV2Response'
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -1181,11 +1251,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       responses:
         '204':
           description: Secret is deleted
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -1286,6 +1357,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
         - name: cas
           in: query
           description: >-
@@ -1314,7 +1386,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SecretV2Version'
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -1432,6 +1504,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
         - name: version
           in: path
           description: Secret version.
@@ -1456,7 +1529,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/SecretV2Version'
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -1572,6 +1645,73 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: Not found error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Rate limit error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/{okmsId}/v2/secretDependency:
+    get:
+      tags:
+        - Secret API
+      summary: List the OVHcloud services that provide or use the domain's secrets
+      description: |
+        Only secrets with at least one dependency are listed.
+
+        |  Action IAM      | Description |
+        | ---------------- | ------------|
+        | okms:apikms:secretDependency/get | Required to use this operation |
+      operationId: ListSecretDependencies
+      parameters:
+        - $ref: '#/components/parameters/okmsId'
+        - $ref: '#/components/parameters/paginationSize'
+        - $ref: '#/components/parameters/paginationCursor'
+        - name: path
+          in: query
+          description: Only this secret
+          required: false
+          schema:
+            type: string
+            maxLength: 255
+        - $ref: '#/components/parameters/dependencyUrnFilter'
+        - $ref: '#/components/parameters/dependencyTypeFilter'
+      responses:
+        '200':
+          description: Dependencies of the domain's secrets
+          headers:
+            X-Pagination-Cursor-Next:
+              description: continuation token if list is not complete.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSecretDependencyResponse'
+        '400':
+          description: Bad request error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden
           content:
             application/json:
               schema:
@@ -1706,6 +1846,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       requestBody:
         description: Secret json data to be created
         content:
@@ -1721,7 +1862,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/PostSecretResponse'
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -1901,11 +2042,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       responses:
         '204':
           description: Secret version is deleted
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -2015,6 +2157,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       requestBody:
         description: Request payload
         content:
@@ -2025,7 +2168,7 @@ paths:
         '204':
           description: Secret versions are deleted
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -2119,6 +2262,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       requestBody:
         description: Request payload
         content:
@@ -2129,7 +2273,7 @@ paths:
         '204':
           description: Secret is destroyed
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -2407,11 +2551,12 @@ paths:
       parameters:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/secretPath'
+        - $ref: '#/components/parameters/force'
       responses:
         '204':
           description: Secret and all versions are deleted
         '400':
-          description: Bad request error
+          description: "Bad request error, or OBJECT_IN_USE: the object is used by OVHcloud services (retry with force=true)"
           content:
             application/json:
               schema:
@@ -2450,6 +2595,17 @@ components:
       schema:
         type: string
         format: uuid
+    force:
+      name: force
+      in: query
+      description: >-
+        Proceed even when OVHcloud services use the object or the version (the request is refused with
+        OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a
+        KMS extension.
+      required: false
+      schema:
+        type: boolean
+        default: false
     paginationSize:
       name: X-Pagination-Size
       in: header
@@ -2469,6 +2625,25 @@ components:
       schema:
         type: string
         format: base64url
+    dependencyUrnFilter:
+      name: urn
+      in: query
+      description: Only objects whose URN, or the URN of their provider or of a consumer, contains this value (case-insensitive)
+      required: false
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 200
+        example: 'volume/5e0f'
+    dependencyTypeFilter:
+      name: type
+      in: query
+      description: Only objects whose provider or a consumer has a service type containing this value (case-insensitive)
+      required: false
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9/]{1,50}$
+        example: database
     secretPath:
       name: path
       in: path
@@ -2870,6 +3045,96 @@ components:
           $ref: '#/components/schemas/SecretDataSubkeys'
       additionalProperties: false
       description: Get subkeys of the secret
+    DependencyItem:
+      type: object
+      required:
+        - type
+        - urn
+        - createdAt
+      properties:
+        type:
+          type: string
+          description: Type of the OVHcloud service, as declared by OVHcloud
+          example: publicCloudProject/volume
+        urn:
+          type: string
+          description: URN of the OVHcloud resource that provides or uses the object
+          example: 'urn:v1:eu:resource:publicCloudProject:pr0j/volume/5e0f'
+        additionalInfo:
+          type: string
+          description: Free text set by the OVHcloud service
+          example: encrypts volume vol-prod-01
+        version:
+          type: integer
+          format: int32
+          description: Version the consumer is pinned to. Absent when the consumer follows the current version, and for a provider.
+          example: 3
+        createdAt:
+          type: string
+          description: Time the dependency was declared
+          example: '2026-11-13T10:00:00Z'
+      additionalProperties: false
+      description: An OVHcloud service that provides or uses a service key or a secret
+    ServiceKeyDependency:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Id of the service key
+        urn:
+          type: string
+          description: >-
+            URN of the service key, as used in IAM policies and audit logs. Absent when the IAM provider builds
+            no object URN for the domain.
+          example: 'urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/serviceKey/a3f6c2de-5b1e-4c7a-9f0e-2d8b7c41e9a0'
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+      additionalProperties: false
+      description: Dependencies of one service key
+    ListServiceKeyDependencyResponse:
+      type: array
+      items:
+        $ref: '#/components/schemas/ServiceKeyDependency'
+    SecretDependency:
+      type: object
+      required:
+        - path
+      properties:
+        path:
+          type: string
+          description: Secret identifier
+          example: app/db/password
+        urn:
+          type: string
+          description: >-
+            URN of the secret (path URL-encoded), as used in IAM policies and audit logs. Absent when the IAM
+            provider builds no object URN for the domain.
+          example: 'urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/secret/app%2Fdb%2Fpassword'
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+      additionalProperties: false
+      description: Dependencies of one secret
+    ListSecretDependencyResponse:
+      type: array
+      items:
+        $ref: '#/components/schemas/SecretDependency'
     GetServiceKeyResponse:
       required:
         - id
@@ -2919,6 +3184,18 @@ components:
           description: >-
             Wrapped key material (wrapped-export mode only). Present instead of
             `keys` on wrap mode.
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+          description: Number of OVHcloud services using the object
+          example: 2
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+          description: OVHcloud services using the object. Only on single-object reads.
       additionalProperties: false
       description: Get service key response
     JsonWebKeyRequest:
@@ -3660,6 +3937,11 @@ components:
           $ref: '#/components/schemas/SecretV2State'
         warnings:
           $ref: '#/components/schemas/WarningsList'
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+          description: OVHcloud services pinned to this version. They block its deactivation and deletion unless force=true.
     SecretV2VersionShort:
       type: object
       description: Data of the secret version
@@ -3711,6 +3993,18 @@ components:
           nullable: false
           description: Secret identifier
           example: foo/bar
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+          description: Number of OVHcloud services using the object
+          example: 2
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+          description: OVHcloud services using the object. Only on single-object reads.
     GetSecretV2Response:
       type: object
       properties:
@@ -3723,6 +4017,18 @@ components:
           example: foo/bar
         version:
           $ref: '#/components/schemas/SecretV2Version'
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+          description: Number of OVHcloud services using the object
+          example: 2
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+          description: OVHcloud services using the object. Only on single-object reads.
     PutSecretV2Request:
       type: object
       properties:
@@ -3742,6 +4048,18 @@ components:
           nullable: false
           description: Secret identifier
           example: foo/bar
+        provider:
+          $ref: '#/components/schemas/DependencyItem'
+        consumerCount:
+          type: integer
+          format: int32
+          description: Number of OVHcloud services using the object
+          example: 2
+        consumers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DependencyItem'
+          description: OVHcloud services using the object. Only on single-object reads.
     ListSecretVersionV2Response:
       type: array
       items:

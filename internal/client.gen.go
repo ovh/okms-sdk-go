@@ -129,7 +129,7 @@ type ClientInterface interface {
 	// | okms:apikms:secret/version/deactivate | Required to use this operation |
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/secret/data/{path} (the `DeleteSecretRequest` operationId).
-	DeleteSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretRequestParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSecretRequest Read secret version
 	//
@@ -183,7 +183,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-	PostSecretRequestWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSecretRequestWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostSecretRequest Create/update secret
 	//
@@ -195,7 +195,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-	PostSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSecretVersionsWithBody Delete secret versions
 	//
@@ -206,7 +206,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-	DeleteSecretVersionsWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSecretVersionsWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSecretVersions Delete secret versions
 	//
@@ -217,7 +217,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-	DeleteSecretVersions(ctx context.Context, okmsId OkmsId, path SecretPath, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSecretVersions(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutSecretDestroyWithBody Destroy secret versions
 	//
@@ -228,7 +228,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-	PutSecretDestroyWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutSecretDestroyWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutSecretDestroy Destroy secret versions
 	//
@@ -239,7 +239,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-	PutSecretDestroy(ctx context.Context, okmsId OkmsId, path SecretPath, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutSecretDestroy(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListSecretsMetadata List secrets
 	//
@@ -257,7 +257,7 @@ type ClientInterface interface {
 	// | okms:apikms:secret/delete | Required to use this operation |
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/secret/metadata/{path} (the `DeleteSecretMetadata` operationId).
-	DeleteSecretMetadata(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSecretMetadata(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSecretsMetadata Read secret metadata or list secrets
 	//
@@ -354,6 +354,17 @@ type ClientInterface interface {
 	// Corresponds with POST /api/{okmsId}/v1/secret/undelete/{path} (the `PostSecretUndelete` operationId).
 	PostSecretUndelete(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretUndeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListServiceKeyDependencies List the OVHcloud services that provide or use the domain's service keys
+	//
+	// Only keys with at least one dependency are listed.
+	//
+	// |  Action IAM      | Description |
+	// | ---------------- | ------------|
+	// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
+	//
+	// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
+	ListServiceKeyDependencies(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListServiceKeys List service keys, returns continuation token if result is not complete, returns max 100 values by default
 	//
 	// |  Action IAM      | Description |
@@ -396,7 +407,7 @@ type ClientInterface interface {
 	// | okms:apikms:serviceKey/delete | Required to use this operation |
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/servicekey/{keyId} (the `DeleteServiceKey` operationId).
-	DeleteServiceKey(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteServiceKey(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, params *DeleteServiceKeyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetServiceKey Get service key metadata, or export key material in wrapped form
 	//
@@ -675,7 +686,7 @@ type ClientInterface interface {
 	// | okms:apikms:secret/delete | Required to use this operation |
 	//
 	// Corresponds with DELETE /api/{okmsId}/v2/secret/{path} (the `DeleteSecretV2` operationId).
-	DeleteSecretV2(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSecretV2(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretV2Params, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSecretV2 Retrieve a secret
 	//
@@ -763,7 +774,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-	PutSecretVersionV2WithBody(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutSecretVersionV2WithBody(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutSecretVersionV2 Update a secret version
 	//
@@ -776,7 +787,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-	PutSecretVersionV2(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutSecretVersionV2(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSecretConfigV2 Retrieve secrets configuration
 	//
@@ -808,6 +819,17 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 	PutSecretConfigV2(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListSecretDependencies List the OVHcloud services that provide or use the domain's secrets
+	//
+	// Only secrets with at least one dependency are listed.
+	//
+	// |  Action IAM      | Description |
+	// | ---------------- | ------------|
+	// | okms:apikms:secretDependency/get | Required to use this operation |
+	//
+	// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
+	ListSecretDependencies(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetSecretConfig Read KV engine configuration
@@ -878,8 +900,8 @@ func (c *Client) PostSecretConfig(ctx context.Context, okmsId OkmsId, body PostS
 // | okms:apikms:secret/version/deactivate | Required to use this operation |
 //
 // Corresponds with DELETE /api/{okmsId}/v1/secret/data/{path} (the `DeleteSecretRequest` operationId).
-func (c *Client) DeleteSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSecretRequestRequest(c.Server, okmsId, path)
+func (c *Client) DeleteSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretRequestParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSecretRequestRequest(c.Server, okmsId, path, params)
 	if err != nil {
 		return nil, err
 	}
@@ -982,8 +1004,8 @@ func (c *Client) PatchSecretRequestWithApplicationMergePatchPlusJSONBody(ctx con
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-func (c *Client) PostSecretRequestWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSecretRequestRequestWithBody(c.Server, okmsId, path, contentType, body)
+func (c *Client) PostSecretRequestWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSecretRequestRequestWithBody(c.Server, okmsId, path, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1004,8 +1026,8 @@ func (c *Client) PostSecretRequestWithBody(ctx context.Context, okmsId OkmsId, p
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-func (c *Client) PostSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSecretRequestRequest(c.Server, okmsId, path, body)
+func (c *Client) PostSecretRequest(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSecretRequestRequest(c.Server, okmsId, path, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1025,8 +1047,8 @@ func (c *Client) PostSecretRequest(ctx context.Context, okmsId OkmsId, path Secr
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-func (c *Client) DeleteSecretVersionsWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSecretVersionsRequestWithBody(c.Server, okmsId, path, contentType, body)
+func (c *Client) DeleteSecretVersionsWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSecretVersionsRequestWithBody(c.Server, okmsId, path, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1046,8 +1068,8 @@ func (c *Client) DeleteSecretVersionsWithBody(ctx context.Context, okmsId OkmsId
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-func (c *Client) DeleteSecretVersions(ctx context.Context, okmsId OkmsId, path SecretPath, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSecretVersionsRequest(c.Server, okmsId, path, body)
+func (c *Client) DeleteSecretVersions(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSecretVersionsRequest(c.Server, okmsId, path, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1067,8 +1089,8 @@ func (c *Client) DeleteSecretVersions(ctx context.Context, okmsId OkmsId, path S
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-func (c *Client) PutSecretDestroyWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutSecretDestroyRequestWithBody(c.Server, okmsId, path, contentType, body)
+func (c *Client) PutSecretDestroyWithBody(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutSecretDestroyRequestWithBody(c.Server, okmsId, path, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1088,8 +1110,8 @@ func (c *Client) PutSecretDestroyWithBody(ctx context.Context, okmsId OkmsId, pa
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-func (c *Client) PutSecretDestroy(ctx context.Context, okmsId OkmsId, path SecretPath, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutSecretDestroyRequest(c.Server, okmsId, path, body)
+func (c *Client) PutSecretDestroy(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutSecretDestroyRequest(c.Server, okmsId, path, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1126,8 +1148,8 @@ func (c *Client) ListSecretsMetadata(ctx context.Context, okmsId OkmsId, params 
 // | okms:apikms:secret/delete | Required to use this operation |
 //
 // Corresponds with DELETE /api/{okmsId}/v1/secret/metadata/{path} (the `DeleteSecretMetadata` operationId).
-func (c *Client) DeleteSecretMetadata(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSecretMetadataRequest(c.Server, okmsId, path)
+func (c *Client) DeleteSecretMetadata(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretMetadataParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSecretMetadataRequest(c.Server, okmsId, path, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1323,6 +1345,27 @@ func (c *Client) PostSecretUndelete(ctx context.Context, okmsId OkmsId, path Sec
 	return c.Client.Do(req)
 }
 
+// ListServiceKeyDependencies List the OVHcloud services that provide or use the domain's service keys
+//
+// Only keys with at least one dependency are listed.
+//
+// |  Action IAM      | Description |
+// | ---------------- | ------------|
+// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
+//
+// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
+func (c *Client) ListServiceKeyDependencies(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListServiceKeyDependenciesRequest(c.Server, okmsId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListServiceKeys List service keys, returns continuation token if result is not complete, returns max 100 values by default
 //
 // |  Action IAM      | Description |
@@ -1395,8 +1438,8 @@ func (c *Client) CreateImportServiceKey(ctx context.Context, okmsId OkmsId, para
 // | okms:apikms:serviceKey/delete | Required to use this operation |
 //
 // Corresponds with DELETE /api/{okmsId}/v1/servicekey/{keyId} (the `DeleteServiceKey` operationId).
-func (c *Client) DeleteServiceKey(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteServiceKeyRequest(c.Server, okmsId, keyId)
+func (c *Client) DeleteServiceKey(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, params *DeleteServiceKeyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteServiceKeyRequest(c.Server, okmsId, keyId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -1904,8 +1947,8 @@ func (c *Client) PostSecretV2(ctx context.Context, okmsId OkmsId, body PostSecre
 // | okms:apikms:secret/delete | Required to use this operation |
 //
 // Corresponds with DELETE /api/{okmsId}/v2/secret/{path} (the `DeleteSecretV2` operationId).
-func (c *Client) DeleteSecretV2(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSecretV2Request(c.Server, okmsId, path)
+func (c *Client) DeleteSecretV2(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretV2Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSecretV2Request(c.Server, okmsId, path, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2072,8 +2115,8 @@ func (c *Client) GetSecretVersionV2(ctx context.Context, okmsId OkmsId, path Sec
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-func (c *Client) PutSecretVersionV2WithBody(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutSecretVersionV2RequestWithBody(c.Server, okmsId, path, version, contentType, body)
+func (c *Client) PutSecretVersionV2WithBody(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutSecretVersionV2RequestWithBody(c.Server, okmsId, path, version, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2095,8 +2138,8 @@ func (c *Client) PutSecretVersionV2WithBody(ctx context.Context, okmsId OkmsId, 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-func (c *Client) PutSecretVersionV2(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutSecretVersionV2Request(c.Server, okmsId, path, version, body)
+func (c *Client) PutSecretVersionV2(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutSecretVersionV2Request(c.Server, okmsId, path, version, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2158,6 +2201,27 @@ func (c *Client) PutSecretConfigV2WithBody(ctx context.Context, okmsId OkmsId, c
 // Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 func (c *Client) PutSecretConfigV2(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutSecretConfigV2Request(c.Server, okmsId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListSecretDependencies List the OVHcloud services that provide or use the domain's secrets
+//
+// Only secrets with at least one dependency are listed.
+//
+// |  Action IAM      | Description |
+// | ---------------- | ------------|
+// | okms:apikms:secretDependency/get | Required to use this operation |
+//
+// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
+func (c *Client) ListSecretDependencies(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListSecretDependenciesRequest(c.Server, okmsId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2250,7 +2314,7 @@ func NewPostSecretConfigRequestWithBody(server string, okmsId OkmsId, contentTyp
 }
 
 // NewDeleteSecretRequestRequest constructs an http.Request for the DeleteSecretRequest method
-func NewDeleteSecretRequestRequest(server string, okmsId OkmsId, path SecretPath) (*http.Request, error) {
+func NewDeleteSecretRequestRequest(server string, okmsId OkmsId, path SecretPath, params *DeleteSecretRequestParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2280,6 +2344,33 @@ func NewDeleteSecretRequestRequest(server string, okmsId OkmsId, path SecretPath
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -2424,18 +2515,18 @@ func NewPatchSecretRequestRequestWithBody(server string, okmsId OkmsId, path Sec
 }
 
 // NewPostSecretRequestRequest calls the generic PostSecretRequest builder with application/json body
-func NewPostSecretRequestRequest(server string, okmsId OkmsId, path SecretPath, body PostSecretRequestJSONRequestBody) (*http.Request, error) {
+func NewPostSecretRequestRequest(server string, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, body PostSecretRequestJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostSecretRequestRequestWithBody(server, okmsId, path, "application/json", bodyReader)
+	return NewPostSecretRequestRequestWithBody(server, okmsId, path, params, "application/json", bodyReader)
 }
 
 // NewPostSecretRequestRequestWithBody constructs an http.Request for the PostSecretRequest method, with any body, and a specified content type
-func NewPostSecretRequestRequestWithBody(server string, okmsId OkmsId, path SecretPath, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostSecretRequestRequestWithBody(server string, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2467,6 +2558,33 @@ func NewPostSecretRequestRequestWithBody(server string, okmsId OkmsId, path Secr
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -2478,18 +2596,18 @@ func NewPostSecretRequestRequestWithBody(server string, okmsId OkmsId, path Secr
 }
 
 // NewDeleteSecretVersionsRequest calls the generic DeleteSecretVersions builder with application/json body
-func NewDeleteSecretVersionsRequest(server string, okmsId OkmsId, path SecretPath, body DeleteSecretVersionsJSONRequestBody) (*http.Request, error) {
+func NewDeleteSecretVersionsRequest(server string, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, body DeleteSecretVersionsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewDeleteSecretVersionsRequestWithBody(server, okmsId, path, "application/json", bodyReader)
+	return NewDeleteSecretVersionsRequestWithBody(server, okmsId, path, params, "application/json", bodyReader)
 }
 
 // NewDeleteSecretVersionsRequestWithBody constructs an http.Request for the DeleteSecretVersions method, with any body, and a specified content type
-func NewDeleteSecretVersionsRequestWithBody(server string, okmsId OkmsId, path SecretPath, contentType string, body io.Reader) (*http.Request, error) {
+func NewDeleteSecretVersionsRequestWithBody(server string, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2521,6 +2639,33 @@ func NewDeleteSecretVersionsRequestWithBody(server string, okmsId OkmsId, path S
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
@@ -2532,18 +2677,18 @@ func NewDeleteSecretVersionsRequestWithBody(server string, okmsId OkmsId, path S
 }
 
 // NewPutSecretDestroyRequest calls the generic PutSecretDestroy builder with application/json body
-func NewPutSecretDestroyRequest(server string, okmsId OkmsId, path SecretPath, body PutSecretDestroyJSONRequestBody) (*http.Request, error) {
+func NewPutSecretDestroyRequest(server string, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, body PutSecretDestroyJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutSecretDestroyRequestWithBody(server, okmsId, path, "application/json", bodyReader)
+	return NewPutSecretDestroyRequestWithBody(server, okmsId, path, params, "application/json", bodyReader)
 }
 
 // NewPutSecretDestroyRequestWithBody constructs an http.Request for the PutSecretDestroy method, with any body, and a specified content type
-func NewPutSecretDestroyRequestWithBody(server string, okmsId OkmsId, path SecretPath, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutSecretDestroyRequestWithBody(server string, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2573,6 +2718,33 @@ func NewPutSecretDestroyRequestWithBody(server string, okmsId OkmsId, path Secre
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -2646,7 +2818,7 @@ func NewListSecretsMetadataRequest(server string, okmsId OkmsId, params *ListSec
 }
 
 // NewDeleteSecretMetadataRequest constructs an http.Request for the DeleteSecretMetadata method
-func NewDeleteSecretMetadataRequest(server string, okmsId OkmsId, path SecretPath) (*http.Request, error) {
+func NewDeleteSecretMetadataRequest(server string, okmsId OkmsId, path SecretPath, params *DeleteSecretMetadataParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -2676,6 +2848,33 @@ func NewDeleteSecretMetadataRequest(server string, okmsId OkmsId, path SecretPat
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -3033,6 +3232,117 @@ func NewPostSecretUndeleteRequestWithBody(server string, okmsId OkmsId, path Sec
 	return req, nil
 }
 
+// NewListServiceKeyDependenciesRequest constructs an http.Request for the ListServiceKeyDependencies method
+func NewListServiceKeyDependenciesRequest(server string, okmsId OkmsId, params *ListServiceKeyDependenciesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "okmsId", okmsId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/%s/v1/serviceKeyDependency", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.KeyId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keyId", *params.KeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Urn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "urn", *params.Urn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XPaginationSize != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Size", *params.XPaginationSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "integer", Format: "uint32"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Pagination-Size", headerParam0)
+		}
+
+		if params.XPaginationCursor != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Cursor", *params.XPaginationCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "base64url"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Pagination-Cursor", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListServiceKeysRequest constructs an http.Request for the ListServiceKeys method
 func NewListServiceKeysRequest(server string, okmsId OkmsId, params *ListServiceKeysParams) (*http.Request, error) {
 	var err error
@@ -3193,7 +3503,7 @@ func NewCreateImportServiceKeyRequestWithBody(server string, okmsId OkmsId, para
 }
 
 // NewDeleteServiceKeyRequest constructs an http.Request for the DeleteServiceKey method
-func NewDeleteServiceKeyRequest(server string, okmsId OkmsId, keyId ServicekeyPath) (*http.Request, error) {
+func NewDeleteServiceKeyRequest(server string, okmsId OkmsId, keyId ServicekeyPath, params *DeleteServiceKeyParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -3223,6 +3533,33 @@ func NewDeleteServiceKeyRequest(server string, okmsId OkmsId, keyId ServicekeyPa
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -3956,7 +4293,7 @@ func NewPostSecretV2RequestWithBody(server string, okmsId OkmsId, contentType st
 }
 
 // NewDeleteSecretV2Request constructs an http.Request for the DeleteSecretV2 method
-func NewDeleteSecretV2Request(server string, okmsId OkmsId, path SecretPath) (*http.Request, error) {
+func NewDeleteSecretV2Request(server string, okmsId OkmsId, path SecretPath, params *DeleteSecretV2Params) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -3986,6 +4323,33 @@ func NewDeleteSecretV2Request(server string, okmsId OkmsId, path SecretPath) (*h
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -4128,6 +4492,18 @@ func NewPutSecretV2RequestWithBody(server string, okmsId OkmsId, path SecretPath
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Cas != nil {
 
@@ -4277,6 +4653,18 @@ func NewPostSecretVersionV2RequestWithBody(server string, okmsId OkmsId, path Se
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Cas != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cas", *params.Cas, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "uint32"}); err != nil {
@@ -4381,18 +4769,18 @@ func NewGetSecretVersionV2Request(server string, okmsId OkmsId, path SecretPath,
 }
 
 // NewPutSecretVersionV2Request calls the generic PutSecretVersionV2 builder with application/json body
-func NewPutSecretVersionV2Request(server string, okmsId OkmsId, path SecretPath, version uint32, body PutSecretVersionV2JSONRequestBody) (*http.Request, error) {
+func NewPutSecretVersionV2Request(server string, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, body PutSecretVersionV2JSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutSecretVersionV2RequestWithBody(server, okmsId, path, version, "application/json", bodyReader)
+	return NewPutSecretVersionV2RequestWithBody(server, okmsId, path, version, params, "application/json", bodyReader)
 }
 
 // NewPutSecretVersionV2RequestWithBody constructs an http.Request for the PutSecretVersionV2 method, with any body, and a specified content type
-func NewPutSecretVersionV2RequestWithBody(server string, okmsId OkmsId, path SecretPath, version uint32, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutSecretVersionV2RequestWithBody(server string, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -4429,6 +4817,33 @@ func NewPutSecretVersionV2RequestWithBody(server string, okmsId OkmsId, path Sec
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -4522,6 +4937,117 @@ func NewPutSecretConfigV2RequestWithBody(server string, okmsId OkmsId, contentTy
 	return req, nil
 }
 
+// NewListSecretDependenciesRequest constructs an http.Request for the ListSecretDependencies method
+func NewListSecretDependenciesRequest(server string, okmsId OkmsId, params *ListSecretDependenciesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "okmsId", okmsId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/%s/v2/secretDependency", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Path != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "path", *params.Path, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Urn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "urn", *params.Urn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Type != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XPaginationSize != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Size", *params.XPaginationSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "integer", Format: "uint32"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Pagination-Size", headerParam0)
+		}
+
+		if params.XPaginationCursor != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Cursor", *params.XPaginationCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "base64url"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Pagination-Cursor", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -4608,7 +5134,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/secret/data/{path} (the `DeleteSecretRequest` operationId).
-	DeleteSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretRequestHTTPResponse, error)
+	DeleteSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretRequestParams, reqEditors ...RequestEditorFn) (*DeleteSecretRequestHTTPResponse, error)
 
 	// GetSecretRequestWithResponse Read secret version
 	//
@@ -4664,7 +5190,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-	PostSecretRequestWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error)
+	PostSecretRequestWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error)
 
 	// PostSecretRequestWithResponse Create/update secret
 	//
@@ -4676,7 +5202,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-	PostSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error)
+	PostSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error)
 
 	// DeleteSecretVersionsWithBodyWithResponse Delete secret versions
 	//
@@ -4687,7 +5213,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-	DeleteSecretVersionsWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error)
+	DeleteSecretVersionsWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error)
 
 	// DeleteSecretVersionsWithResponse Delete secret versions
 	//
@@ -4698,7 +5224,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-	DeleteSecretVersionsWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error)
+	DeleteSecretVersionsWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error)
 
 	// PutSecretDestroyWithBodyWithResponse Destroy secret versions
 	//
@@ -4709,7 +5235,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-	PutSecretDestroyWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error)
+	PutSecretDestroyWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error)
 
 	// PutSecretDestroyWithResponse Destroy secret versions
 	//
@@ -4720,7 +5246,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-	PutSecretDestroyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error)
+	PutSecretDestroyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error)
 
 	// ListSecretsMetadataWithResponse List secrets
 	//
@@ -4742,7 +5268,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/secret/metadata/{path} (the `DeleteSecretMetadata` operationId).
-	DeleteSecretMetadataWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretMetadataHTTPResponse, error)
+	DeleteSecretMetadataWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretMetadataParams, reqEditors ...RequestEditorFn) (*DeleteSecretMetadataHTTPResponse, error)
 
 	// GetSecretsMetadataWithResponse Read secret metadata or list secrets
 	//
@@ -4843,6 +5369,19 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/{okmsId}/v1/secret/undelete/{path} (the `PostSecretUndelete` operationId).
 	PostSecretUndeleteWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretUndeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretUndeleteHTTPResponse, error)
 
+	// ListServiceKeyDependenciesWithResponse List the OVHcloud services that provide or use the domain's service keys
+	//
+	// Only keys with at least one dependency are listed.
+	//
+	// |  Action IAM      | Description |
+	// | ---------------- | ------------|
+	// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
+	ListServiceKeyDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*ListServiceKeyDependenciesHTTPResponse, error)
+
 	// ListServiceKeysWithResponse List service keys, returns continuation token if result is not complete, returns max 100 values by default
 	//
 	// |  Action IAM      | Description |
@@ -4889,7 +5428,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/{okmsId}/v1/servicekey/{keyId} (the `DeleteServiceKey` operationId).
-	DeleteServiceKeyWithResponse(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, reqEditors ...RequestEditorFn) (*DeleteServiceKeyHTTPResponse, error)
+	DeleteServiceKeyWithResponse(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, params *DeleteServiceKeyParams, reqEditors ...RequestEditorFn) (*DeleteServiceKeyHTTPResponse, error)
 
 	// GetServiceKeyWithResponse Get service key metadata, or export key material in wrapped form
 	//
@@ -5176,7 +5715,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/{okmsId}/v2/secret/{path} (the `DeleteSecretV2` operationId).
-	DeleteSecretV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretV2HTTPResponse, error)
+	DeleteSecretV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretV2Params, reqEditors ...RequestEditorFn) (*DeleteSecretV2HTTPResponse, error)
 
 	// GetSecretV2WithResponse Retrieve a secret
 	//
@@ -5270,7 +5809,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-	PutSecretVersionV2WithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error)
+	PutSecretVersionV2WithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error)
 
 	// PutSecretVersionV2WithResponse Update a secret version
 	//
@@ -5283,7 +5822,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-	PutSecretVersionV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error)
+	PutSecretVersionV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error)
 
 	// GetSecretConfigV2WithResponse Retrieve secrets configuration
 	//
@@ -5317,6 +5856,19 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 	PutSecretConfigV2WithResponse(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretConfigV2HTTPResponse, error)
+
+	// ListSecretDependenciesWithResponse List the OVHcloud services that provide or use the domain's secrets
+	//
+	// Only secrets with at least one dependency are listed.
+	//
+	// |  Action IAM      | Description |
+	// | ---------------- | ------------|
+	// | okms:apikms:secretDependency/get | Required to use this operation |
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
+	ListSecretDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*ListSecretDependenciesHTTPResponse, error)
 }
 
 type GetSecretConfigHTTPResponse struct {
@@ -6425,6 +6977,89 @@ func (r PostSecretUndeleteHTTPResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostSecretUndeleteHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ListServiceKeyDependenciesHTTPResponse200Headers the declared response headers of an HTTP 200 response for ListServiceKeyDependencies
+type ListServiceKeyDependenciesHTTPResponse200Headers struct {
+	XPaginationCursorNext *string
+}
+
+type ListServiceKeyDependenciesHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListServiceKeyDependencyResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ListServiceKeyDependenciesHTTPResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON200() *ListServiceKeyDependencyResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListServiceKeyDependenciesHTTPResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListServiceKeyDependenciesHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListServiceKeyDependenciesHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListServiceKeyDependenciesHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListServiceKeyDependenciesHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8255,6 +8890,89 @@ func (r PutSecretConfigV2HTTPResponse) ContentType() string {
 	return ""
 }
 
+// ListSecretDependenciesHTTPResponse200Headers the declared response headers of an HTTP 200 response for ListSecretDependencies
+type ListSecretDependenciesHTTPResponse200Headers struct {
+	XPaginationCursorNext *string
+}
+
+type ListSecretDependenciesHTTPResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ListSecretDependencyResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *ErrorResponse
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *ErrorResponse
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *ErrorResponse
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *ErrorResponse
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *ErrorResponse
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ListSecretDependenciesHTTPResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON200() *ListSecretDependencyResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON400() *ErrorResponse {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON401() *ErrorResponse {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON403() *ErrorResponse {
+	return r.JSON403
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON429() *ErrorResponse {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r ListSecretDependenciesHTTPResponse) GetJSON500() *ErrorResponse {
+	return r.JSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListSecretDependenciesHTTPResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListSecretDependenciesHTTPResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListSecretDependenciesHTTPResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListSecretDependenciesHTTPResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // GetSecretConfigWithResponse Read KV engine configuration
 //
 // |  Action IAM      | Description |
@@ -8315,8 +9033,8 @@ func (c *ClientWithResponses) PostSecretConfigWithResponse(ctx context.Context, 
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/{okmsId}/v1/secret/data/{path} (the `DeleteSecretRequest` operationId).
-func (c *ClientWithResponses) DeleteSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretRequestHTTPResponse, error) {
-	rsp, err := c.DeleteSecretRequest(ctx, okmsId, path, reqEditors...)
+func (c *ClientWithResponses) DeleteSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretRequestParams, reqEditors ...RequestEditorFn) (*DeleteSecretRequestHTTPResponse, error) {
+	rsp, err := c.DeleteSecretRequest(ctx, okmsId, path, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8401,8 +9119,8 @@ func (c *ClientWithResponses) PatchSecretRequestWithApplicationMergePatchPlusJSO
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-func (c *ClientWithResponses) PostSecretRequestWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error) {
-	rsp, err := c.PostSecretRequestWithBody(ctx, okmsId, path, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostSecretRequestWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error) {
+	rsp, err := c.PostSecretRequestWithBody(ctx, okmsId, path, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8419,8 +9137,8 @@ func (c *ClientWithResponses) PostSecretRequestWithBodyWithResponse(ctx context.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/data/{path} (the `PostSecretRequest` operationId).
-func (c *ClientWithResponses) PostSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error) {
-	rsp, err := c.PostSecretRequest(ctx, okmsId, path, body, reqEditors...)
+func (c *ClientWithResponses) PostSecretRequestWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PostSecretRequestParams, body PostSecretRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretRequestHTTPResponse, error) {
+	rsp, err := c.PostSecretRequest(ctx, okmsId, path, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8436,8 +9154,8 @@ func (c *ClientWithResponses) PostSecretRequestWithResponse(ctx context.Context,
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-func (c *ClientWithResponses) DeleteSecretVersionsWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error) {
-	rsp, err := c.DeleteSecretVersionsWithBody(ctx, okmsId, path, contentType, body, reqEditors...)
+func (c *ClientWithResponses) DeleteSecretVersionsWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error) {
+	rsp, err := c.DeleteSecretVersionsWithBody(ctx, okmsId, path, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8453,8 +9171,8 @@ func (c *ClientWithResponses) DeleteSecretVersionsWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/{okmsId}/v1/secret/delete/{path} (the `DeleteSecretVersions` operationId).
-func (c *ClientWithResponses) DeleteSecretVersionsWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error) {
-	rsp, err := c.DeleteSecretVersions(ctx, okmsId, path, body, reqEditors...)
+func (c *ClientWithResponses) DeleteSecretVersionsWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretVersionsParams, body DeleteSecretVersionsJSONRequestBody, reqEditors ...RequestEditorFn) (*DeleteSecretVersionsHTTPResponse, error) {
+	rsp, err := c.DeleteSecretVersions(ctx, okmsId, path, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8470,8 +9188,8 @@ func (c *ClientWithResponses) DeleteSecretVersionsWithResponse(ctx context.Conte
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-func (c *ClientWithResponses) PutSecretDestroyWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error) {
-	rsp, err := c.PutSecretDestroyWithBody(ctx, okmsId, path, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutSecretDestroyWithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error) {
+	rsp, err := c.PutSecretDestroyWithBody(ctx, okmsId, path, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8487,8 +9205,8 @@ func (c *ClientWithResponses) PutSecretDestroyWithBodyWithResponse(ctx context.C
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/{okmsId}/v1/secret/destroy/{path} (the `PutSecretDestroy` operationId).
-func (c *ClientWithResponses) PutSecretDestroyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error) {
-	rsp, err := c.PutSecretDestroy(ctx, okmsId, path, body, reqEditors...)
+func (c *ClientWithResponses) PutSecretDestroyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *PutSecretDestroyParams, body PutSecretDestroyJSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretDestroyHTTPResponse, error) {
+	rsp, err := c.PutSecretDestroy(ctx, okmsId, path, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8521,8 +9239,8 @@ func (c *ClientWithResponses) ListSecretsMetadataWithResponse(ctx context.Contex
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/{okmsId}/v1/secret/metadata/{path} (the `DeleteSecretMetadata` operationId).
-func (c *ClientWithResponses) DeleteSecretMetadataWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretMetadataHTTPResponse, error) {
-	rsp, err := c.DeleteSecretMetadata(ctx, okmsId, path, reqEditors...)
+func (c *ClientWithResponses) DeleteSecretMetadataWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretMetadataParams, reqEditors ...RequestEditorFn) (*DeleteSecretMetadataHTTPResponse, error) {
+	rsp, err := c.DeleteSecretMetadata(ctx, okmsId, path, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -8682,6 +9400,25 @@ func (c *ClientWithResponses) PostSecretUndeleteWithResponse(ctx context.Context
 	return ParsePostSecretUndeleteHTTPResponse(rsp)
 }
 
+// ListServiceKeyDependenciesWithResponse List the OVHcloud services that provide or use the domain's service keys
+//
+// Only keys with at least one dependency are listed.
+//
+// |  Action IAM      | Description |
+// | ---------------- | ------------|
+// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
+func (c *ClientWithResponses) ListServiceKeyDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*ListServiceKeyDependenciesHTTPResponse, error) {
+	rsp, err := c.ListServiceKeyDependencies(ctx, okmsId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListServiceKeyDependenciesHTTPResponse(rsp)
+}
+
 // ListServiceKeysWithResponse List service keys, returns continuation token if result is not complete, returns max 100 values by default
 //
 // |  Action IAM      | Description |
@@ -8746,8 +9483,8 @@ func (c *ClientWithResponses) CreateImportServiceKeyWithResponse(ctx context.Con
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/{okmsId}/v1/servicekey/{keyId} (the `DeleteServiceKey` operationId).
-func (c *ClientWithResponses) DeleteServiceKeyWithResponse(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, reqEditors ...RequestEditorFn) (*DeleteServiceKeyHTTPResponse, error) {
-	rsp, err := c.DeleteServiceKey(ctx, okmsId, keyId, reqEditors...)
+func (c *ClientWithResponses) DeleteServiceKeyWithResponse(ctx context.Context, okmsId OkmsId, keyId ServicekeyPath, params *DeleteServiceKeyParams, reqEditors ...RequestEditorFn) (*DeleteServiceKeyHTTPResponse, error) {
+	rsp, err := c.DeleteServiceKey(ctx, okmsId, keyId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -9171,8 +9908,8 @@ func (c *ClientWithResponses) PostSecretV2WithResponse(ctx context.Context, okms
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/{okmsId}/v2/secret/{path} (the `DeleteSecretV2` operationId).
-func (c *ClientWithResponses) DeleteSecretV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, reqEditors ...RequestEditorFn) (*DeleteSecretV2HTTPResponse, error) {
-	rsp, err := c.DeleteSecretV2(ctx, okmsId, path, reqEditors...)
+func (c *ClientWithResponses) DeleteSecretV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, params *DeleteSecretV2Params, reqEditors ...RequestEditorFn) (*DeleteSecretV2HTTPResponse, error) {
+	rsp, err := c.DeleteSecretV2(ctx, okmsId, path, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -9313,8 +10050,8 @@ func (c *ClientWithResponses) GetSecretVersionV2WithResponse(ctx context.Context
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-func (c *ClientWithResponses) PutSecretVersionV2WithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error) {
-	rsp, err := c.PutSecretVersionV2WithBody(ctx, okmsId, path, version, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutSecretVersionV2WithBodyWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error) {
+	rsp, err := c.PutSecretVersionV2WithBody(ctx, okmsId, path, version, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -9332,8 +10069,8 @@ func (c *ClientWithResponses) PutSecretVersionV2WithBodyWithResponse(ctx context
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/{okmsId}/v2/secret/{path}/version/{version} (the `PutSecretVersionV2` operationId).
-func (c *ClientWithResponses) PutSecretVersionV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error) {
-	rsp, err := c.PutSecretVersionV2(ctx, okmsId, path, version, body, reqEditors...)
+func (c *ClientWithResponses) PutSecretVersionV2WithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, version uint32, params *PutSecretVersionV2Params, body PutSecretVersionV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretVersionV2HTTPResponse, error) {
+	rsp, err := c.PutSecretVersionV2(ctx, okmsId, path, version, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -9389,6 +10126,25 @@ func (c *ClientWithResponses) PutSecretConfigV2WithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParsePutSecretConfigV2HTTPResponse(rsp)
+}
+
+// ListSecretDependenciesWithResponse List the OVHcloud services that provide or use the domain's secrets
+//
+// Only secrets with at least one dependency are listed.
+//
+// |  Action IAM      | Description |
+// | ---------------- | ------------|
+// | okms:apikms:secretDependency/get | Required to use this operation |
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
+func (c *ClientWithResponses) ListSecretDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*ListSecretDependenciesHTTPResponse, error) {
+	rsp, err := c.ListSecretDependencies(ctx, okmsId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListSecretDependenciesHTTPResponse(rsp)
 }
 
 // ParseGetSecretConfigHTTPResponse parses an HTTP response from a GetSecretConfigWithResponse call
@@ -10309,6 +11065,80 @@ func ParsePostSecretUndeleteHTTPResponse(rsp *http.Response) (*PostSecretUndelet
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseListServiceKeyDependenciesHTTPResponse parses an HTTP response from a ListServiceKeyDependenciesWithResponse call
+func ParseListServiceKeyDependenciesHTTPResponse(rsp *http.Response) (*ListServiceKeyDependenciesHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListServiceKeyDependenciesHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListServiceKeyDependencyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ListServiceKeyDependenciesHTTPResponse200Headers
+		if values := rsp.Header.Values("X-Pagination-Cursor-Next"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Pagination-Cursor-Next", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XPaginationCursorNext = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -11797,6 +12627,80 @@ func ParsePutSecretConfigV2HTTPResponse(rsp *http.Response) (*PutSecretConfigV2H
 		}
 		response.JSON500 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseListSecretDependenciesHTTPResponse parses an HTTP response from a ListSecretDependenciesWithResponse call
+func ParseListSecretDependenciesHTTPResponse(rsp *http.Response) (*ListSecretDependenciesHTTPResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListSecretDependenciesHTTPResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ListSecretDependencyResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ListSecretDependenciesHTTPResponse200Headers
+		if values := rsp.Header.Values("X-Pagination-Cursor-Next"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Pagination-Cursor-Next", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XPaginationCursorNext = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil
