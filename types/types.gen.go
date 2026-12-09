@@ -447,6 +447,34 @@ type DecryptResponse struct {
 	Plaintext []byte `json:"plaintext"`
 }
 
+// DependencyItem An OVHcloud service that provides or uses a service key or a secret
+type DependencyItem struct {
+	// AdditionalInfo Free text set by the OVHcloud service
+	//
+	// Example: encrypts volume vol-prod-01
+	AdditionalInfo *string `json:"additionalInfo,omitempty"`
+
+	// CreatedAt Time the dependency was declared
+	//
+	// Example: 2026-11-13T10:00:00Z
+	CreatedAt string `json:"createdAt"`
+
+	// Type Type of the OVHcloud service, as declared by OVHcloud
+	//
+	// Example: publicCloudProject/volume
+	Type string `json:"type"`
+
+	// Urn URN of the OVHcloud resource that provides or uses the object
+	//
+	// Example: urn:v1:eu:resource:publicCloudProject:pr0j/volume/5e0f
+	Urn string `json:"urn"`
+
+	// Version Version the consumer is pinned to. Absent when the consumer follows the current version, and for a provider.
+	//
+	// Example: 3
+	Version *int32 `json:"version,omitempty"`
+}
+
 // DigitalSignatureAlgorithms defines model for DigitalSignatureAlgorithms.
 type DigitalSignatureAlgorithms string
 
@@ -574,13 +602,23 @@ type GetSecretSubkeysResponse struct {
 
 // GetSecretV2Response defines model for GetSecretV2Response.
 type GetSecretV2Response struct {
-	Metadata *SecretV2Metadata `json:"metadata,omitempty"`
+	// ConsumerCount Number of OVHcloud services using the object
+	//
+	// Example: 2
+	ConsumerCount *int32 `json:"consumerCount,omitempty"`
+
+	// Consumers OVHcloud services using the object. Only on single-object reads.
+	Consumers *[]DependencyItem `json:"consumers,omitempty"`
+	Metadata  *SecretV2Metadata `json:"metadata,omitempty"`
 
 	// Path Secret identifier
 	//
 	// Example: foo/bar
-	Path    *string          `json:"path,omitempty"`
-	Version *SecretV2Version `json:"version,omitempty"`
+	Path *string `json:"path,omitempty"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem  `json:"provider,omitempty"`
+	Version  *SecretV2Version `json:"version,omitempty"`
 }
 
 // GetServiceKeyResponse Get service key response
@@ -590,7 +628,15 @@ type GetServiceKeyResponse struct {
 
 	// Class Kind of service key material: SECRET_KEY (symmetric), KEY_PAIR (asymmetric with private and public parts), or PUBLIC_KEY (asymmetric, public part only).
 	Class *ServiceKeyClassEnum `json:"class,omitempty"`
-	Curve *Curves              `json:"curve,omitempty"`
+
+	// ConsumerCount Number of OVHcloud services using the object
+	//
+	// Example: 2
+	ConsumerCount *int32 `json:"consumerCount,omitempty"`
+
+	// Consumers OVHcloud services using the object. Only on single-object reads.
+	Consumers *[]DependencyItem `json:"consumers,omitempty"`
+	Curve     *Curves           `json:"curve,omitempty"`
 
 	// Id Id of the key, UUID
 	Id openapi_types.UUID `json:"id"`
@@ -606,8 +652,11 @@ type GetServiceKeyResponse struct {
 
 	// ProtectionLevel Should the key be created in HSM
 	ProtectionLevel ProtectionLevelEnum `json:"protectionLevel"`
-	Size            *KeySizes           `json:"size,omitempty"`
-	Type            KeyTypes            `json:"type"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem `json:"provider,omitempty"`
+	Size     *KeySizes       `json:"size,omitempty"`
+	Type     KeyTypes        `json:"type"`
 
 	// WrappedKeys Wrapped key material (wrapped-export mode only). Present instead of `keys` on wrap mode.
 	WrappedKeys *[]WrappedKeyEntry `json:"wrappedKeys,omitempty"`
@@ -735,11 +784,17 @@ type KeyStates string
 // KeyTypes defines model for KeyTypes.
 type KeyTypes string
 
+// ListSecretDependencyResponse defines model for ListSecretDependencyResponse.
+type ListSecretDependencyResponse = []SecretDependency
+
 // ListSecretV2Response List of secrets
 type ListSecretV2Response = []GetSecretV2Response
 
 // ListSecretVersionV2Response defines model for ListSecretVersionV2Response.
 type ListSecretVersionV2Response = []SecretV2Version
+
+// ListServiceKeyDependencyResponse defines model for ListServiceKeyDependencyResponse.
+type ListServiceKeyDependencyResponse = []ServiceKeyDependency
 
 // ListServiceKeysResponse List domain keys response
 type ListServiceKeysResponse struct {
@@ -856,12 +911,22 @@ type PostSecretV2Request struct {
 
 // PostSecretV2Response defines model for PostSecretV2Response.
 type PostSecretV2Response struct {
-	Metadata *SecretV2Metadata `json:"metadata,omitempty"`
+	// ConsumerCount Number of OVHcloud services using the object
+	//
+	// Example: 2
+	ConsumerCount *int32 `json:"consumerCount,omitempty"`
+
+	// Consumers OVHcloud services using the object. Only on single-object reads.
+	Consumers *[]DependencyItem `json:"consumers,omitempty"`
+	Metadata  *SecretV2Metadata `json:"metadata,omitempty"`
 
 	// Path Secret identifier
 	//
 	// Example: foo/bar
 	Path *string `json:"path,omitempty"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem `json:"provider,omitempty"`
 
 	// Warnings List of warnings
 	Warnings *WarningsList `json:"warnings,omitempty"`
@@ -923,12 +988,22 @@ type PutSecretV2Request struct {
 
 // PutSecretV2Response defines model for PutSecretV2Response.
 type PutSecretV2Response struct {
-	Metadata *SecretV2Metadata `json:"metadata,omitempty"`
+	// ConsumerCount Number of OVHcloud services using the object
+	//
+	// Example: 2
+	ConsumerCount *int32 `json:"consumerCount,omitempty"`
+
+	// Consumers OVHcloud services using the object. Only on single-object reads.
+	Consumers *[]DependencyItem `json:"consumers,omitempty"`
+	Metadata  *SecretV2Metadata `json:"metadata,omitempty"`
 
 	// Path Secret identifier
 	//
 	// Example: foo/bar
 	Path *string `json:"path,omitempty"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem `json:"provider,omitempty"`
 
 	// Warnings List of warnings
 	Warnings *WarningsList `json:"warnings,omitempty"`
@@ -963,6 +1038,25 @@ type SecretDataSubkeys struct {
 	//
 	// Example: {"bar":{"baz":null},"foo":null,"quux":null}
 	Subkeys interface{} `json:"subkeys,omitempty"`
+}
+
+// SecretDependency Dependencies of one secret
+type SecretDependency struct {
+	ConsumerCount *int32            `json:"consumerCount,omitempty"`
+	Consumers     *[]DependencyItem `json:"consumers,omitempty"`
+
+	// Path Secret identifier
+	//
+	// Example: app/db/password
+	Path string `json:"path"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem `json:"provider,omitempty"`
+
+	// Urn URN of the secret (path URL-encoded), as used in IAM policies and audit logs. Absent when the IAM provider builds no object URN for the domain.
+	//
+	// Example: urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/secret/app%2Fdb%2Fpassword
+	Urn *string `json:"urn,omitempty"`
 }
 
 // SecretMetadata Secret metadata or list of keys
@@ -1105,6 +1199,9 @@ type SecretV2State string
 
 // SecretV2Version defines model for SecretV2Version.
 type SecretV2Version struct {
+	// Consumers OVHcloud services pinned to this version. They block its deactivation and deletion unless force=true.
+	Consumers *[]DependencyItem `json:"consumers,omitempty"`
+
 	// CreatedAt Time of creation of the secret version
 	//
 	// Example: 2025-07-02T15:04:05+02:00
@@ -1197,6 +1294,23 @@ type SecretVersionsRequest struct {
 // ServiceKeyClassEnum Kind of service key material: SECRET_KEY (symmetric), KEY_PAIR (asymmetric with private and public parts), or PUBLIC_KEY (asymmetric, public part only).
 type ServiceKeyClassEnum string
 
+// ServiceKeyDependency Dependencies of one service key
+type ServiceKeyDependency struct {
+	ConsumerCount *int32            `json:"consumerCount,omitempty"`
+	Consumers     *[]DependencyItem `json:"consumers,omitempty"`
+
+	// Id Id of the service key
+	Id openapi_types.UUID `json:"id"`
+
+	// Provider An OVHcloud service that provides or uses a service key or a secret
+	Provider *DependencyItem `json:"provider,omitempty"`
+
+	// Urn URN of the service key, as used in IAM policies and audit logs. Absent when the IAM provider builds no object URN for the domain.
+	//
+	// Example: urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/serviceKey/a3f6c2de-5b1e-4c7a-9f0e-2d8b7c41e9a0
+	Urn *string `json:"urn,omitempty"`
+}
+
 // SignRequest Sign request model
 type SignRequest struct {
 	Alg DigitalSignatureAlgorithms `json:"alg"`
@@ -1261,6 +1375,15 @@ type WrappedKeyEntry struct {
 // WrappingAlgorithms Key wrapping algorithm. All GA algorithms require an RSA transport key. RSA-OAEP is RSAES-OAEP with SHA-1; RSA-OAEP-256 is RSAES-OAEP with SHA-256 (recommended).
 type WrappingAlgorithms string
 
+// DependencyTypeFilter Example: database
+type DependencyTypeFilter = string
+
+// DependencyUrnFilter Example: volume/5e0f
+type DependencyUrnFilter = string
+
+// Force defines model for force.
+type Force = bool
+
 // OkmsId defines model for okmsId.
 type OkmsId = openapi_types.UUID
 
@@ -1276,10 +1399,34 @@ type SecretPath = string
 // ServicekeyPath defines model for servicekeyPath.
 type ServicekeyPath = openapi_types.UUID
 
+// DeleteSecretRequestParams defines parameters for DeleteSecretRequest.
+type DeleteSecretRequestParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // GetSecretRequestParams defines parameters for GetSecretRequest.
 type GetSecretRequestParams struct {
 	// Version Version of the secret requested
 	Version *uint32 `form:"version,omitempty" json:"version,omitempty"`
+}
+
+// PostSecretRequestParams defines parameters for PostSecretRequest.
+type PostSecretRequestParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// DeleteSecretVersionsParams defines parameters for DeleteSecretVersions.
+type DeleteSecretVersionsParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// PutSecretDestroyParams defines parameters for PutSecretDestroy.
+type PutSecretDestroyParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // ListSecretsMetadataParams defines parameters for ListSecretsMetadata.
@@ -1289,6 +1436,12 @@ type ListSecretsMetadataParams struct {
 
 	// XPaginationCursor Page cursor to use as offset.
 	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
+}
+
+// DeleteSecretMetadataParams defines parameters for DeleteSecretMetadata.
+type DeleteSecretMetadataParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // GetSecretsMetadataParams defines parameters for GetSecretsMetadata.
@@ -1312,6 +1465,24 @@ type GetSecretSubkeysParams struct {
 	Version *uint32 `form:"version,omitempty" json:"version,omitempty"`
 }
 
+// ListServiceKeyDependenciesParams defines parameters for ListServiceKeyDependencies.
+type ListServiceKeyDependenciesParams struct {
+	// KeyId Only this key
+	KeyId *openapi_types.UUID `form:"keyId,omitempty" json:"keyId,omitempty"`
+
+	// Urn Only objects whose URN, or the URN of their provider or of a consumer, contains this value (case-insensitive)
+	Urn *DependencyUrnFilter `form:"urn,omitempty" json:"urn,omitempty"`
+
+	// Type Only objects whose provider or a consumer has a service type containing this value (case-insensitive)
+	Type *DependencyTypeFilter `form:"type,omitempty" json:"type,omitempty"`
+
+	// XPaginationSize Maximum number of results returned in one call.
+	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
+
+	// XPaginationCursor Page cursor to use as offset.
+	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
+}
+
 // ListServiceKeysParams defines parameters for ListServiceKeys.
 type ListServiceKeysParams struct {
 	// State Returns objects with specified state.
@@ -1330,12 +1501,18 @@ type CreateImportServiceKeyParams struct {
 	Format *KeyFormats `form:"format,omitempty" json:"format,omitempty"`
 }
 
+// DeleteServiceKeyParams defines parameters for DeleteServiceKey.
+type DeleteServiceKeyParams struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // GetServiceKeyParams defines parameters for GetServiceKey.
 type GetServiceKeyParams struct {
 	// Format Formatting options for key representation. Ignored in wrapped-export mode.
 	Format *KeyFormats `form:"format,omitempty" json:"format,omitempty"`
 
-	// WrappingKeyId ID of the transport (wrapping) key. When present, triggers wrapped-export mode: key material is encrypted with this key and returned in `wrappedKeys`. Must reference a SOFTWARE key in the same domain that has the `wrapKey` usage.
+	// WrappingKeyId ID of the transport (wrapping) key. When present, triggers wrapped-export mode: key material is encrypted with this key and returned in `wrappedKeys`. Must reference a SOFTWARE or HSM key in the same domain that has the `wrapKey` usage. When the key to export is an HSM key, the transport key must also be an HSM key.
 	WrappingKeyId *openapi_types.UUID `form:"wrappingKeyId,omitempty" json:"wrappingKeyId,omitempty"`
 
 	// WrappedKeyFormat Format of the plaintext key material before wrapping. Required when `wrappingKeyId` is present.
@@ -1360,6 +1537,12 @@ type ListSecretV2Params struct {
 	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
 }
 
+// DeleteSecretV2Params defines parameters for DeleteSecretV2.
+type DeleteSecretV2Params struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
 // GetSecretV2Params defines parameters for GetSecretV2.
 type GetSecretV2Params struct {
 	// Version Secret version. If not set, the latest version will be returned.
@@ -1371,6 +1554,9 @@ type GetSecretV2Params struct {
 
 // PutSecretV2Params defines parameters for PutSecretV2.
 type PutSecretV2Params struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+
 	// Cas Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.
 	Cas *uint32 `form:"cas,omitempty" json:"cas,omitempty"`
 }
@@ -1386,6 +1572,9 @@ type ListSecretVersionV2Params struct {
 
 // PostSecretVersionV2Params defines parameters for PostSecretVersionV2.
 type PostSecretVersionV2Params struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+
 	// Cas Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.
 	Cas *uint32 `form:"cas,omitempty" json:"cas,omitempty"`
 }
@@ -1394,6 +1583,30 @@ type PostSecretVersionV2Params struct {
 type GetSecretVersionV2Params struct {
 	// IncludeData Secret data.
 	IncludeData *bool `form:"includeData,omitempty" json:"includeData,omitempty"`
+}
+
+// PutSecretVersionV2Params defines parameters for PutSecretVersionV2.
+type PutSecretVersionV2Params struct {
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	Force *Force `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// ListSecretDependenciesParams defines parameters for ListSecretDependencies.
+type ListSecretDependenciesParams struct {
+	// Path Only this secret
+	Path *string `form:"path,omitempty" json:"path,omitempty"`
+
+	// Urn Only objects whose URN, or the URN of their provider or of a consumer, contains this value (case-insensitive)
+	Urn *DependencyUrnFilter `form:"urn,omitempty" json:"urn,omitempty"`
+
+	// Type Only objects whose provider or a consumer has a service type containing this value (case-insensitive)
+	Type *DependencyTypeFilter `form:"type,omitempty" json:"type,omitempty"`
+
+	// XPaginationSize Maximum number of results returned in one call.
+	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
+
+	// XPaginationCursor Page cursor to use as offset.
+	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
 }
 
 // PostSecretConfigJSONRequestBody defines body for PostSecretConfig for application/json ContentType.
