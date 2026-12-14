@@ -1199,9 +1199,6 @@ type SecretV2State string
 
 // SecretV2Version defines model for SecretV2Version.
 type SecretV2Version struct {
-	// Consumers OVHcloud services pinned to this version. They block its deactivation and deletion unless force=true.
-	Consumers *[]DependencyItem `json:"consumers,omitempty"`
-
 	// CreatedAt Time of creation of the secret version
 	//
 	// Example: 2025-07-02T15:04:05+02:00
@@ -1401,7 +1398,7 @@ type ServicekeyPath = openapi_types.UUID
 
 // DeleteSecretRequestParams defines parameters for DeleteSecretRequest.
 type DeleteSecretRequestParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -1413,19 +1410,19 @@ type GetSecretRequestParams struct {
 
 // PostSecretRequestParams defines parameters for PostSecretRequest.
 type PostSecretRequestParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // DeleteSecretVersionsParams defines parameters for DeleteSecretVersions.
 type DeleteSecretVersionsParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // PutSecretDestroyParams defines parameters for PutSecretDestroy.
 type PutSecretDestroyParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -1440,7 +1437,7 @@ type ListSecretsMetadataParams struct {
 
 // DeleteSecretMetadataParams defines parameters for DeleteSecretMetadata.
 type DeleteSecretMetadataParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -1503,7 +1500,7 @@ type CreateImportServiceKeyParams struct {
 
 // DeleteServiceKeyParams defines parameters for DeleteServiceKey.
 type DeleteServiceKeyParams struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -1539,7 +1536,7 @@ type ListSecretV2Params struct {
 
 // DeleteSecretV2Params defines parameters for DeleteSecretV2.
 type DeleteSecretV2Params struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
@@ -1554,7 +1551,7 @@ type GetSecretV2Params struct {
 
 // PutSecretV2Params defines parameters for PutSecretV2.
 type PutSecretV2Params struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 
 	// Cas Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.
@@ -1572,7 +1569,7 @@ type ListSecretVersionV2Params struct {
 
 // PostSecretVersionV2Params defines parameters for PostSecretVersionV2.
 type PostSecretVersionV2Params struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 
 	// Cas Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.
@@ -1587,7 +1584,7 @@ type GetSecretVersionV2Params struct {
 
 // PutSecretVersionV2Params defines parameters for PutSecretVersionV2.
 type PutSecretVersionV2Params struct {
-	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a KMS extension.
+	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
 }
 
