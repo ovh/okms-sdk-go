@@ -52,7 +52,8 @@ func WithKeyType(keyType types.KeyTypes) ServiceKeyOption {
 type RequestOption = types.RequestOption
 
 // WithForce sends force=true, so that the KMS proceeds even when OVHcloud services use the
-// service key, the secret or the secret version. Their dependencies on it are removed.
+// service key, the secret or the secret version. Their dependencies on it are removed, except
+// for the services that follow a secret's current version: they keep using the secret.
 // Without it, such a request is refused with OBJECT_IN_USE.
 //
 // It applies to the deletes and writes guarded by the KMS: [ServiceKeyApi.DeleteServiceKey],

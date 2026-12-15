@@ -2600,8 +2600,9 @@ components:
       in: query
       description: >-
         Proceed even when OVHcloud services use the object or the version (the request is refused with
-        OBJECT_IN_USE otherwise). Their dependencies on it are removed. On the Vault-compatible API this is a
-        KMS extension.
+        OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those
+        that follow it. Their dependencies on it are removed, except for the services that follow the current
+        version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
       required: false
       schema:
         type: boolean
@@ -3937,11 +3938,6 @@ components:
           $ref: '#/components/schemas/SecretV2State'
         warnings:
           $ref: '#/components/schemas/WarningsList'
-        consumers:
-          type: array
-          items:
-            $ref: '#/components/schemas/DependencyItem'
-          description: OVHcloud services pinned to this version. They block its deactivation and deletion unless force=true.
     SecretV2VersionShort:
       type: object
       description: Data of the secret version
