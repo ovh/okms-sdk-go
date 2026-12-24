@@ -67,17 +67,44 @@ func WithForce() RequestOption {
 	}
 }
 
-// forceParam returns the value of the force query parameter for the given options:
-// a pointer to true with [WithForce], nil otherwise, so that the parameter is not sent at all.
-func forceParam(opts []RequestOption) *bool {
+// WithConsumers sends withConsumers=true on [ServiceKeyApi.ListServiceKeys], [SecretApiV2.ListSecretV2],
+// [Client.ListAllServiceKeys] and [Client.ListAllSecrets], so that each listed service key or secret
+// carries the OVHcloud services using it. Without it, listed objects carry their provider and
+// consumer count only.
+func WithConsumers() RequestOption {
+	return func(o *types.RequestOptions) {
+		o.WithConsumers = true
+	}
+}
+
+// requestOptions applies the given options, skipping nil ones.
+func requestOptions(opts []RequestOption) types.RequestOptions {
 	var o types.RequestOptions
 	for _, opt := range opts {
 		if opt != nil {
 			opt(&o)
 		}
 	}
-	if !o.Force {
+	return o
+}
+
+// trueOrNil returns a pointer to true when set, nil otherwise, so that a boolean query
+// parameter is not sent at all.
+func trueOrNil(set bool) *bool {
+	if !set {
 		return nil
 	}
 	return utils.PtrTo(true)
+}
+
+// forceParam returns the value of the force query parameter for the given options:
+// a pointer to true with [WithForce], nil otherwise.
+func forceParam(opts []RequestOption) *bool {
+	return trueOrNil(requestOptions(opts).Force)
+}
+
+// withConsumersParam returns the value of the withConsumers query parameter for the given
+// options: a pointer to true with [WithConsumers], nil otherwise.
+func withConsumersParam(opts []RequestOption) *bool {
+	return trueOrNil(requestOptions(opts).WithConsumers)
 }

@@ -354,17 +354,6 @@ type ClientInterface interface {
 	// Corresponds with POST /api/{okmsId}/v1/secret/undelete/{path} (the `PostSecretUndelete` operationId).
 	PostSecretUndelete(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretUndeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListServiceKeyDependencies List the OVHcloud services that provide or use the domain's service keys
-	//
-	// Only keys with at least one dependency are listed.
-	//
-	// |  Action IAM      | Description |
-	// | ---------------- | ------------|
-	// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
-	//
-	// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
-	ListServiceKeyDependencies(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListServiceKeys List service keys, returns continuation token if result is not complete, returns max 100 values by default
 	//
 	// |  Action IAM      | Description |
@@ -819,17 +808,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 	PutSecretConfigV2(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListSecretDependencies List the OVHcloud services that provide or use the domain's secrets
-	//
-	// Only secrets with at least one dependency are listed.
-	//
-	// |  Action IAM      | Description |
-	// | ---------------- | ------------|
-	// | okms:apikms:secretDependency/get | Required to use this operation |
-	//
-	// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
-	ListSecretDependencies(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetSecretConfig Read KV engine configuration
@@ -1335,27 +1313,6 @@ func (c *Client) PostSecretUndeleteWithBody(ctx context.Context, okmsId OkmsId, 
 // Corresponds with POST /api/{okmsId}/v1/secret/undelete/{path} (the `PostSecretUndelete` operationId).
 func (c *Client) PostSecretUndelete(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretUndeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPostSecretUndeleteRequest(c.Server, okmsId, path, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListServiceKeyDependencies List the OVHcloud services that provide or use the domain's service keys
-//
-// Only keys with at least one dependency are listed.
-//
-// |  Action IAM      | Description |
-// | ---------------- | ------------|
-// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
-//
-// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
-func (c *Client) ListServiceKeyDependencies(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListServiceKeyDependenciesRequest(c.Server, okmsId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2201,27 +2158,6 @@ func (c *Client) PutSecretConfigV2WithBody(ctx context.Context, okmsId OkmsId, c
 // Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 func (c *Client) PutSecretConfigV2(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutSecretConfigV2Request(c.Server, okmsId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListSecretDependencies List the OVHcloud services that provide or use the domain's secrets
-//
-// Only secrets with at least one dependency are listed.
-//
-// |  Action IAM      | Description |
-// | ---------------- | ------------|
-// | okms:apikms:secretDependency/get | Required to use this operation |
-//
-// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
-func (c *Client) ListSecretDependencies(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListSecretDependenciesRequest(c.Server, okmsId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -3232,117 +3168,6 @@ func NewPostSecretUndeleteRequestWithBody(server string, okmsId OkmsId, path Sec
 	return req, nil
 }
 
-// NewListServiceKeyDependenciesRequest constructs an http.Request for the ListServiceKeyDependencies method
-func NewListServiceKeyDependenciesRequest(server string, okmsId OkmsId, params *ListServiceKeyDependenciesParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "okmsId", okmsId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/%s/v1/serviceKeyDependency", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.KeyId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "keyId", *params.KeyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Urn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "urn", *params.Urn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Type != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.XPaginationSize != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Size", *params.XPaginationSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "integer", Format: "uint32"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Pagination-Size", headerParam0)
-		}
-
-		if params.XPaginationCursor != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Cursor", *params.XPaginationCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "base64url"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Pagination-Cursor", headerParam1)
-		}
-
-	}
-
-	return req, nil
-}
-
 // NewListServiceKeysRequest constructs an http.Request for the ListServiceKeys method
 func NewListServiceKeysRequest(server string, okmsId OkmsId, params *ListServiceKeysParams) (*http.Request, error) {
 	var err error
@@ -3405,6 +3230,18 @@ func NewListServiceKeysRequest(server string, okmsId OkmsId, params *ListService
 		if params.Max != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "max", *params.Max, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "uint32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.WithConsumers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withConsumers", *params.WithConsumers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -4211,6 +4048,33 @@ func NewListSecretV2Request(server string, okmsId OkmsId, params *ListSecretV2Pa
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WithConsumers != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "withConsumers", *params.WithConsumers, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -4937,117 +4801,6 @@ func NewPutSecretConfigV2RequestWithBody(server string, okmsId OkmsId, contentTy
 	return req, nil
 }
 
-// NewListSecretDependenciesRequest constructs an http.Request for the ListSecretDependencies method
-func NewListSecretDependenciesRequest(server string, okmsId OkmsId, params *ListSecretDependenciesParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "okmsId", okmsId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/%s/v2/secretDependency", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Path != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "path", *params.Path, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Urn != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "urn", *params.Urn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Type != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "type", *params.Type, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-
-		if params.XPaginationSize != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Size", *params.XPaginationSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "integer", Format: "uint32"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Pagination-Size", headerParam0)
-		}
-
-		if params.XPaginationCursor != nil {
-			var headerParam1 string
-
-			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "X-Pagination-Cursor", *params.XPaginationCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "base64url"})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("X-Pagination-Cursor", headerParam1)
-		}
-
-	}
-
-	return req, nil
-}
-
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -5368,19 +5121,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/{okmsId}/v1/secret/undelete/{path} (the `PostSecretUndelete` operationId).
 	PostSecretUndeleteWithResponse(ctx context.Context, okmsId OkmsId, path SecretPath, body PostSecretUndeleteJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSecretUndeleteHTTPResponse, error)
-
-	// ListServiceKeyDependenciesWithResponse List the OVHcloud services that provide or use the domain's service keys
-	//
-	// Only keys with at least one dependency are listed.
-	//
-	// |  Action IAM      | Description |
-	// | ---------------- | ------------|
-	// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
-	ListServiceKeyDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*ListServiceKeyDependenciesHTTPResponse, error)
 
 	// ListServiceKeysWithResponse List service keys, returns continuation token if result is not complete, returns max 100 values by default
 	//
@@ -5856,19 +5596,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/{okmsId}/v2/secretConfig (the `PutSecretConfigV2` operationId).
 	PutSecretConfigV2WithResponse(ctx context.Context, okmsId OkmsId, body PutSecretConfigV2JSONRequestBody, reqEditors ...RequestEditorFn) (*PutSecretConfigV2HTTPResponse, error)
-
-	// ListSecretDependenciesWithResponse List the OVHcloud services that provide or use the domain's secrets
-	//
-	// Only secrets with at least one dependency are listed.
-	//
-	// |  Action IAM      | Description |
-	// | ---------------- | ------------|
-	// | okms:apikms:secretDependency/get | Required to use this operation |
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
-	ListSecretDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*ListSecretDependenciesHTTPResponse, error)
 }
 
 type GetSecretConfigHTTPResponse struct {
@@ -6977,89 +6704,6 @@ func (r PostSecretUndeleteHTTPResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PostSecretUndeleteHTTPResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-// ListServiceKeyDependenciesHTTPResponse200Headers the declared response headers of an HTTP 200 response for ListServiceKeyDependencies
-type ListServiceKeyDependenciesHTTPResponse200Headers struct {
-	XPaginationCursorNext *string
-}
-
-type ListServiceKeyDependenciesHTTPResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListServiceKeyDependencyResponse
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ErrorResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ErrorResponse
-	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *ErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponse
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *ListServiceKeyDependenciesHTTPResponse200Headers
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON200() *ListServiceKeyDependencyResponse {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON400() *ErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON401() *ErrorResponse {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON403() *ErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON429() *ErrorResponse {
-	return r.JSON429
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListServiceKeyDependenciesHTTPResponse) GetJSON500() *ErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ListServiceKeyDependenciesHTTPResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListServiceKeyDependenciesHTTPResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListServiceKeyDependenciesHTTPResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListServiceKeyDependenciesHTTPResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -8890,89 +8534,6 @@ func (r PutSecretConfigV2HTTPResponse) ContentType() string {
 	return ""
 }
 
-// ListSecretDependenciesHTTPResponse200Headers the declared response headers of an HTTP 200 response for ListSecretDependencies
-type ListSecretDependenciesHTTPResponse200Headers struct {
-	XPaginationCursorNext *string
-}
-
-type ListSecretDependenciesHTTPResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ListSecretDependencyResponse
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ErrorResponse
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponse
-	// JSON403 the response for an HTTP 403 `application/json` response
-	JSON403 *ErrorResponse
-	// JSON429 the response for an HTTP 429 `application/json` response
-	JSON429 *ErrorResponse
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponse
-	// Headers200 the parsed response headers for an HTTP 200 response
-	Headers200 *ListSecretDependenciesHTTPResponse200Headers
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON200() *ListSecretDependencyResponse {
-	return r.JSON200
-}
-
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON400() *ErrorResponse {
-	return r.JSON400
-}
-
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON401() *ErrorResponse {
-	return r.JSON401
-}
-
-// GetJSON403 returns the response for an HTTP 403 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON403() *ErrorResponse {
-	return r.JSON403
-}
-
-// GetJSON429 returns the response for an HTTP 429 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON429() *ErrorResponse {
-	return r.JSON429
-}
-
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r ListSecretDependenciesHTTPResponse) GetJSON500() *ErrorResponse {
-	return r.JSON500
-}
-
-// GetBody returns the raw response body bytes
-func (r ListSecretDependenciesHTTPResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListSecretDependenciesHTTPResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListSecretDependenciesHTTPResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListSecretDependenciesHTTPResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 // GetSecretConfigWithResponse Read KV engine configuration
 //
 // |  Action IAM      | Description |
@@ -9398,25 +8959,6 @@ func (c *ClientWithResponses) PostSecretUndeleteWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParsePostSecretUndeleteHTTPResponse(rsp)
-}
-
-// ListServiceKeyDependenciesWithResponse List the OVHcloud services that provide or use the domain's service keys
-//
-// Only keys with at least one dependency are listed.
-//
-// |  Action IAM      | Description |
-// | ---------------- | ------------|
-// | okms:apikms:serviceKeyDependency/get | Required to use this operation |
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/{okmsId}/v1/serviceKeyDependency (the `ListServiceKeyDependencies` operationId).
-func (c *ClientWithResponses) ListServiceKeyDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListServiceKeyDependenciesParams, reqEditors ...RequestEditorFn) (*ListServiceKeyDependenciesHTTPResponse, error) {
-	rsp, err := c.ListServiceKeyDependencies(ctx, okmsId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListServiceKeyDependenciesHTTPResponse(rsp)
 }
 
 // ListServiceKeysWithResponse List service keys, returns continuation token if result is not complete, returns max 100 values by default
@@ -10126,25 +9668,6 @@ func (c *ClientWithResponses) PutSecretConfigV2WithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParsePutSecretConfigV2HTTPResponse(rsp)
-}
-
-// ListSecretDependenciesWithResponse List the OVHcloud services that provide or use the domain's secrets
-//
-// Only secrets with at least one dependency are listed.
-//
-// |  Action IAM      | Description |
-// | ---------------- | ------------|
-// | okms:apikms:secretDependency/get | Required to use this operation |
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/{okmsId}/v2/secretDependency (the `ListSecretDependencies` operationId).
-func (c *ClientWithResponses) ListSecretDependenciesWithResponse(ctx context.Context, okmsId OkmsId, params *ListSecretDependenciesParams, reqEditors ...RequestEditorFn) (*ListSecretDependenciesHTTPResponse, error) {
-	rsp, err := c.ListSecretDependencies(ctx, okmsId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListSecretDependenciesHTTPResponse(rsp)
 }
 
 // ParseGetSecretConfigHTTPResponse parses an HTTP response from a GetSecretConfigWithResponse call
@@ -11065,80 +10588,6 @@ func ParsePostSecretUndeleteHTTPResponse(rsp *http.Response) (*PostSecretUndelet
 		}
 		response.JSON500 = &dest
 
-	}
-
-	return response, nil
-}
-
-// ParseListServiceKeyDependenciesHTTPResponse parses an HTTP response from a ListServiceKeyDependenciesWithResponse call
-func ParseListServiceKeyDependenciesHTTPResponse(rsp *http.Response) (*ListServiceKeyDependenciesHTTPResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListServiceKeyDependenciesHTTPResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListServiceKeyDependencyResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers ListServiceKeyDependenciesHTTPResponse200Headers
-		if values := rsp.Header.Values("X-Pagination-Cursor-Next"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "X-Pagination-Cursor-Next", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.XPaginationCursorNext = &value
-		}
-		response.Headers200 = &headers
 	}
 
 	return response, nil
@@ -12627,80 +12076,6 @@ func ParsePutSecretConfigV2HTTPResponse(rsp *http.Response) (*PutSecretConfigV2H
 		}
 		response.JSON500 = &dest
 
-	}
-
-	return response, nil
-}
-
-// ParseListSecretDependenciesHTTPResponse parses an HTTP response from a ListSecretDependenciesWithResponse call
-func ParseListSecretDependenciesHTTPResponse(rsp *http.Response) (*ListSecretDependenciesHTTPResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListSecretDependenciesHTTPResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ListSecretDependencyResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON400 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest ErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON500 = &dest
-
-	}
-
-	switch {
-	case rsp.StatusCode == 200:
-		var headers ListSecretDependenciesHTTPResponse200Headers
-		if values := rsp.Header.Values("X-Pagination-Cursor-Next"); len(values) > 0 {
-			var value string
-			if err := runtime.BindStyledParameterWithOptions("simple", "X-Pagination-Cursor-Next", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			}
-			headers.XPaginationCursorNext = &value
-		}
-		response.Headers200 = &headers
 	}
 
 	return response, nil

@@ -607,7 +607,7 @@ type GetSecretV2Response struct {
 	// Example: 2
 	ConsumerCount *int32 `json:"consumerCount,omitempty"`
 
-	// Consumers OVHcloud services using the object. Only on single-object reads.
+	// Consumers OVHcloud services using the object. Always on single-object reads; on list items only when the list is called with `withConsumers=true`.
 	Consumers *[]DependencyItem `json:"consumers,omitempty"`
 	Metadata  *SecretV2Metadata `json:"metadata,omitempty"`
 
@@ -634,7 +634,7 @@ type GetServiceKeyResponse struct {
 	// Example: 2
 	ConsumerCount *int32 `json:"consumerCount,omitempty"`
 
-	// Consumers OVHcloud services using the object. Only on single-object reads.
+	// Consumers OVHcloud services using the object. Always on single-object reads; on list items only when the list is called with `withConsumers=true`.
 	Consumers *[]DependencyItem `json:"consumers,omitempty"`
 	Curve     *Curves           `json:"curve,omitempty"`
 
@@ -784,17 +784,11 @@ type KeyStates string
 // KeyTypes defines model for KeyTypes.
 type KeyTypes string
 
-// ListSecretDependencyResponse defines model for ListSecretDependencyResponse.
-type ListSecretDependencyResponse = []SecretDependency
-
 // ListSecretV2Response List of secrets
 type ListSecretV2Response = []GetSecretV2Response
 
 // ListSecretVersionV2Response defines model for ListSecretVersionV2Response.
 type ListSecretVersionV2Response = []SecretV2Version
-
-// ListServiceKeyDependencyResponse defines model for ListServiceKeyDependencyResponse.
-type ListServiceKeyDependencyResponse = []ServiceKeyDependency
 
 // ListServiceKeysResponse List domain keys response
 type ListServiceKeysResponse struct {
@@ -1040,25 +1034,6 @@ type SecretDataSubkeys struct {
 	Subkeys interface{} `json:"subkeys,omitempty"`
 }
 
-// SecretDependency Dependencies of one secret
-type SecretDependency struct {
-	ConsumerCount *int32            `json:"consumerCount,omitempty"`
-	Consumers     *[]DependencyItem `json:"consumers,omitempty"`
-
-	// Path Secret identifier
-	//
-	// Example: app/db/password
-	Path string `json:"path"`
-
-	// Provider An OVHcloud service that provides or uses a service key or a secret
-	Provider *DependencyItem `json:"provider,omitempty"`
-
-	// Urn URN of the secret (path URL-encoded), as used in IAM policies and audit logs. Absent when the IAM provider builds no object URN for the domain.
-	//
-	// Example: urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/secret/app%2Fdb%2Fpassword
-	Urn *string `json:"urn,omitempty"`
-}
-
 // SecretMetadata Secret metadata or list of keys
 type SecretMetadata struct {
 	// CasRequired The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.
@@ -1291,23 +1266,6 @@ type SecretVersionsRequest struct {
 // ServiceKeyClassEnum Kind of service key material: SECRET_KEY (symmetric), KEY_PAIR (asymmetric with private and public parts), or PUBLIC_KEY (asymmetric, public part only).
 type ServiceKeyClassEnum string
 
-// ServiceKeyDependency Dependencies of one service key
-type ServiceKeyDependency struct {
-	ConsumerCount *int32            `json:"consumerCount,omitempty"`
-	Consumers     *[]DependencyItem `json:"consumers,omitempty"`
-
-	// Id Id of the service key
-	Id openapi_types.UUID `json:"id"`
-
-	// Provider An OVHcloud service that provides or uses a service key or a secret
-	Provider *DependencyItem `json:"provider,omitempty"`
-
-	// Urn URN of the service key, as used in IAM policies and audit logs. Absent when the IAM provider builds no object URN for the domain.
-	//
-	// Example: urn:v1:eu:resource:okms:6f1d0000-0000-4000-8000-000000000001/serviceKey/a3f6c2de-5b1e-4c7a-9f0e-2d8b7c41e9a0
-	Urn *string `json:"urn,omitempty"`
-}
-
 // SignRequest Sign request model
 type SignRequest struct {
 	Alg DigitalSignatureAlgorithms `json:"alg"`
@@ -1372,12 +1330,6 @@ type WrappedKeyEntry struct {
 // WrappingAlgorithms Key wrapping algorithm. All GA algorithms require an RSA transport key. RSA-OAEP is RSAES-OAEP with SHA-1; RSA-OAEP-256 is RSAES-OAEP with SHA-256 (recommended).
 type WrappingAlgorithms string
 
-// DependencyTypeFilter Example: database
-type DependencyTypeFilter = string
-
-// DependencyUrnFilter Example: volume/5e0f
-type DependencyUrnFilter = string
-
 // Force defines model for force.
 type Force = bool
 
@@ -1395,6 +1347,9 @@ type SecretPath = string
 
 // ServicekeyPath defines model for servicekeyPath.
 type ServicekeyPath = openapi_types.UUID
+
+// WithConsumers defines model for withConsumers.
+type WithConsumers = bool
 
 // DeleteSecretRequestParams defines parameters for DeleteSecretRequest.
 type DeleteSecretRequestParams struct {
@@ -1462,24 +1417,6 @@ type GetSecretSubkeysParams struct {
 	Version *uint32 `form:"version,omitempty" json:"version,omitempty"`
 }
 
-// ListServiceKeyDependenciesParams defines parameters for ListServiceKeyDependencies.
-type ListServiceKeyDependenciesParams struct {
-	// KeyId Only this key
-	KeyId *openapi_types.UUID `form:"keyId,omitempty" json:"keyId,omitempty"`
-
-	// Urn Only objects whose URN, or the URN of their provider or of a consumer, contains this value (case-insensitive)
-	Urn *DependencyUrnFilter `form:"urn,omitempty" json:"urn,omitempty"`
-
-	// Type Only objects whose provider or a consumer has a service type containing this value (case-insensitive)
-	Type *DependencyTypeFilter `form:"type,omitempty" json:"type,omitempty"`
-
-	// XPaginationSize Maximum number of results returned in one call.
-	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
-
-	// XPaginationCursor Page cursor to use as offset.
-	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
-}
-
 // ListServiceKeysParams defines parameters for ListServiceKeys.
 type ListServiceKeysParams struct {
 	// State Returns objects with specified state.
@@ -1490,6 +1427,9 @@ type ListServiceKeysParams struct {
 
 	// Max Maximum number of keys returned in one call.
 	Max *uint32 `form:"max,omitempty" json:"max,omitempty"`
+
+	// WithConsumers Also return on each listed object the OVHcloud services using it (`consumers`). Without it, list items carry `provider` and `consumerCount` only.
+	WithConsumers *WithConsumers `form:"withConsumers,omitempty" json:"withConsumers,omitempty"`
 }
 
 // CreateImportServiceKeyParams defines parameters for CreateImportServiceKey.
@@ -1527,6 +1467,9 @@ type SignParams struct {
 
 // ListSecretV2Params defines parameters for ListSecretV2.
 type ListSecretV2Params struct {
+	// WithConsumers Also return on each listed object the OVHcloud services using it (`consumers`). Without it, list items carry `provider` and `consumerCount` only.
+	WithConsumers *WithConsumers `form:"withConsumers,omitempty" json:"withConsumers,omitempty"`
+
 	// XPaginationSize Maximum number of results returned in one call.
 	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
 
@@ -1586,24 +1529,6 @@ type GetSecretVersionV2Params struct {
 type PutSecretVersionV2Params struct {
 	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
 	Force *Force `form:"force,omitempty" json:"force,omitempty"`
-}
-
-// ListSecretDependenciesParams defines parameters for ListSecretDependencies.
-type ListSecretDependenciesParams struct {
-	// Path Only this secret
-	Path *string `form:"path,omitempty" json:"path,omitempty"`
-
-	// Urn Only objects whose URN, or the URN of their provider or of a consumer, contains this value (case-insensitive)
-	Urn *DependencyUrnFilter `form:"urn,omitempty" json:"urn,omitempty"`
-
-	// Type Only objects whose provider or a consumer has a service type containing this value (case-insensitive)
-	Type *DependencyTypeFilter `form:"type,omitempty" json:"type,omitempty"`
-
-	// XPaginationSize Maximum number of results returned in one call.
-	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
-
-	// XPaginationCursor Page cursor to use as offset.
-	XPaginationCursor *PaginationCursor `json:"X-Pagination-Cursor,omitempty"`
 }
 
 // PostSecretConfigJSONRequestBody defines body for PostSecretConfig for application/json ContentType.
