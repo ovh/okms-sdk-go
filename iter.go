@@ -18,13 +18,15 @@ import (
 )
 
 // ListAllServiceKeys returns an iterator to go through all the keys without having to deal with pagination.
-func (client *Client) ListAllServiceKeys(okmsId uuid.UUID, pageSize *uint32, state *types.KeyStates) KeyIter {
+// The options, such as [WithConsumers], apply to every page.
+func (client *Client) ListAllServiceKeys(okmsId uuid.UUID, pageSize *uint32, state *types.KeyStates, opts ...RequestOption) KeyIter {
 	return KeyIter{
 		client:   client.API,
 		OkmsId:   okmsId,
 		pageSize: pageSize,
 		buf:      nil,
 		state:    state,
+		opts:     opts,
 	}
 }
 
@@ -35,6 +37,7 @@ type KeyIter struct {
 	client   ServiceKeyApi
 	pageSize *uint32
 	state    *types.KeyStates
+	opts     []RequestOption
 	buf      *types.ListServiceKeysResponse
 	err      error
 }
@@ -47,7 +50,7 @@ func (it *KeyIter) Next(ctx context.Context) bool {
 		return false
 	}
 	if it.buf == nil {
-		it.buf, it.err = it.client.ListServiceKeys(ctx, it.OkmsId, nil, it.pageSize, it.state)
+		it.buf, it.err = it.client.ListServiceKeys(ctx, it.OkmsId, nil, it.pageSize, it.state, it.opts...)
 		if it.err != nil {
 			return true
 		}
@@ -58,7 +61,7 @@ func (it *KeyIter) Next(ctx context.Context) bool {
 		return true
 	}
 	if it.buf.IsTruncated {
-		it.buf, it.err = it.client.ListServiceKeys(ctx, it.OkmsId, &it.buf.ContinuationToken, it.pageSize, it.state)
+		it.buf, it.err = it.client.ListServiceKeys(ctx, it.OkmsId, &it.buf.ContinuationToken, it.pageSize, it.state, it.opts...)
 		return it.err != nil || len(it.buf.ObjectsList) > 0
 	}
 	return false
@@ -92,12 +95,14 @@ func (it KeyIter) Iter(ctx context.Context) iter.Seq2[*types.GetServiceKeyRespon
 }
 
 // ListAllSecrets returns an iterator to go through all the secrets without having to deal with pagination.
-func (client *Client) ListAllSecrets(okmsId uuid.UUID, pageSize *uint32) SecretIter {
+// The options, such as [WithConsumers], apply to every page.
+func (client *Client) ListAllSecrets(okmsId uuid.UUID, pageSize *uint32, opts ...RequestOption) SecretIter {
 	return SecretIter{
 		client:   client.API,
 		OkmsId:   okmsId,
 		pageSize: pageSize,
 		buf:      nil,
+		opts:     opts,
 	}
 }
 
@@ -107,6 +112,7 @@ type SecretIter struct {
 	OkmsId   uuid.UUID
 	client   SecretApiV2
 	pageSize *uint32
+	opts     []RequestOption
 	buf      *types.ListSecretV2ResponseWithPagination
 	err      error
 }
@@ -119,7 +125,7 @@ func (it *SecretIter) Next(ctx context.Context) bool {
 		return false
 	}
 	if it.buf == nil {
-		it.buf, it.err = it.client.ListSecretV2(ctx, it.OkmsId, it.pageSize, nil)
+		it.buf, it.err = it.client.ListSecretV2(ctx, it.OkmsId, it.pageSize, nil, it.opts...)
 		if it.err != nil {
 			return true
 		}
@@ -131,7 +137,7 @@ func (it *SecretIter) Next(ctx context.Context) bool {
 	}
 
 	if it.buf.PageCursorNext != "" {
-		it.buf, it.err = it.client.ListSecretV2(ctx, it.OkmsId, it.pageSize, &it.buf.PageCursorNext)
+		it.buf, it.err = it.client.ListSecretV2(ctx, it.OkmsId, it.pageSize, &it.buf.PageCursorNext, it.opts...)
 		return it.err != nil || len(it.buf.ListSecretV2Response) > 0
 	}
 	return false

@@ -475,8 +475,9 @@ func (client *apiClient) GetWrappedServiceKey(ctx context.Context, okmsId, keyId
 
 // ListServiceKeys returns a page of service keys. The response contains a continuationToken that must be passed to the
 // subsequent calls in order to get the next page. The state parameter when no nil is used to query keys having a specific state.
-func (client *apiClient) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKeys *uint32, state *types.KeyStates) (*types.ListServiceKeysResponse, error) {
-	params := &types.ListServiceKeysParams{ContinuationToken: continuationToken, Max: maxKeys, State: state}
+// Each key carries its provider and consumer count; use [WithConsumers] to also get its consumers.
+func (client *apiClient) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKeys *uint32, state *types.KeyStates, opts ...RequestOption) (*types.ListServiceKeysResponse, error) {
+	params := &types.ListServiceKeysParams{ContinuationToken: continuationToken, Max: maxKeys, State: state, WithConsumers: withConsumersParam(opts)}
 	r, err := mapRestErr(client.inner.ListServiceKeysWithResponse(ctx, okmsId, params))
 	if err != nil {
 		return nil, err
@@ -737,9 +738,11 @@ func (client *apiClient) PostSecretUndelete(ctx context.Context, okmsId uuid.UUI
 	return err
 }
 
-// ListSecretV2 returns a page of secrets.
-func (client *apiClient) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error) {
-	r, err := mapRestErr(client.inner.ListSecretV2WithResponse(ctx, okmsId, &types.ListSecretV2Params{XPaginationSize: pageSize, XPaginationCursor: pageCursor}))
+// ListSecretV2 returns a page of secrets. Each secret carries its provider and consumer count; use [WithConsumers] to
+// also get its consumers.
+func (client *apiClient) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string, opts ...RequestOption) (*types.ListSecretV2ResponseWithPagination, error) {
+	params := &types.ListSecretV2Params{XPaginationSize: pageSize, XPaginationCursor: pageCursor, WithConsumers: withConsumersParam(opts)}
+	r, err := mapRestErr(client.inner.ListSecretV2WithResponse(ctx, okmsId, params))
 	if err != nil {
 		return nil, err
 	}

@@ -82,7 +82,8 @@ type ServiceKeyApi interface {
 	GetWrappedServiceKey(ctx context.Context, okmsId, keyId, wrappingKeyId uuid.UUID, wrappedKeyFormat types.KeyFormatTypes, wrappingAlgorithm types.WrappingAlgorithms) ([]types.WrappedKeyEntry, error)
 	// ListServiceKeys returns a page of service keys. The response contains a continuationToken that must be passed to the
 	// subsequent calls in order to get the next page. The state parameter when no nil is used to query keys having a specific state.
-	ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates) (*types.ListServiceKeysResponse, error)
+	// Each key carries its provider and consumer count; use [WithConsumers] to also get its consumers.
+	ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates, opts ...RequestOption) (*types.ListServiceKeysResponse, error)
 	// UpdateServiceKey updates some service key metadata.
 	UpdateServiceKey(ctx context.Context, okmsId, keyId uuid.UUID, body types.PatchServiceKeyRequest) (*types.GetServiceKeyResponse, error)
 }
@@ -124,8 +125,9 @@ type SecretApi interface {
 }
 
 type SecretApiV2 interface {
-	// ListSecretV2 returns a page of secrets.
-	ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error)
+	// ListSecretV2 returns a page of secrets. Each secret carries its provider and consumer count; use [WithConsumers] to
+	// also get its consumers.
+	ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string, opts ...RequestOption) (*types.ListSecretV2ResponseWithPagination, error)
 	// PostSecretV2 creates a new secret with metadata.
 	PostSecretV2(ctx context.Context, okmsId uuid.UUID, body types.PostSecretV2Request) (*types.PostSecretV2Response, error)
 	// DeleteSecretV2 deletes a secret and all its versions. Use [WithForce] if OVHcloud services use the secret.

@@ -607,7 +607,7 @@ type GetSecretV2Response struct {
 	// Example: 2
 	ConsumerCount *int32 `json:"consumerCount,omitempty"`
 
-	// Consumers OVHcloud services using the object. Only on single-object reads.
+	// Consumers OVHcloud services using the object. Always on single-object reads; on list items only when the list is called with `withConsumers=true`.
 	Consumers *[]DependencyItem `json:"consumers,omitempty"`
 	Metadata  *SecretV2Metadata `json:"metadata,omitempty"`
 
@@ -634,7 +634,7 @@ type GetServiceKeyResponse struct {
 	// Example: 2
 	ConsumerCount *int32 `json:"consumerCount,omitempty"`
 
-	// Consumers OVHcloud services using the object. Only on single-object reads.
+	// Consumers OVHcloud services using the object. Always on single-object reads; on list items only when the list is called with `withConsumers=true`.
 	Consumers *[]DependencyItem `json:"consumers,omitempty"`
 	Curve     *Curves           `json:"curve,omitempty"`
 
@@ -1348,6 +1348,9 @@ type SecretPath = string
 // ServicekeyPath defines model for servicekeyPath.
 type ServicekeyPath = openapi_types.UUID
 
+// WithConsumers defines model for withConsumers.
+type WithConsumers = bool
+
 // DeleteSecretRequestParams defines parameters for DeleteSecretRequest.
 type DeleteSecretRequestParams struct {
 	// Force Proceed even when OVHcloud services use the object or the version (the request is refused with OBJECT_IN_USE otherwise). A secret's current version is used by the services pinned to it and by those that follow it. Their dependencies on it are removed, except for the services that follow the current version: they keep using the secret. On the Vault-compatible API this is a KMS extension.
@@ -1424,6 +1427,9 @@ type ListServiceKeysParams struct {
 
 	// Max Maximum number of keys returned in one call.
 	Max *uint32 `form:"max,omitempty" json:"max,omitempty"`
+
+	// WithConsumers Also return on each listed object the OVHcloud services using it (`consumers`). Without it, list items carry `provider` and `consumerCount` only.
+	WithConsumers *WithConsumers `form:"withConsumers,omitempty" json:"withConsumers,omitempty"`
 }
 
 // CreateImportServiceKeyParams defines parameters for CreateImportServiceKey.
@@ -1461,6 +1467,9 @@ type SignParams struct {
 
 // ListSecretV2Params defines parameters for ListSecretV2.
 type ListSecretV2Params struct {
+	// WithConsumers Also return on each listed object the OVHcloud services using it (`consumers`). Without it, list items carry `provider` and `consumerCount` only.
+	WithConsumers *WithConsumers `form:"withConsumers,omitempty" json:"withConsumers,omitempty"`
+
 	// XPaginationSize Maximum number of results returned in one call.
 	XPaginationSize *PaginationSize `json:"X-Pagination-Size,omitempty"`
 

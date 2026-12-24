@@ -1300,9 +1300,16 @@ func (_c *APIMock_GetWrappedServiceKey_Call) RunAndReturn(run func(context.Conte
 	return _c
 }
 
-// ListSecretV2 provides a mock function with given fields: ctx, okmsId, pageSize, pageCursor
-func (_m *APIMock) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string) (*types.ListSecretV2ResponseWithPagination, error) {
-	ret := _m.Called(ctx, okmsId, pageSize, pageCursor)
+// ListSecretV2 provides a mock function with given fields: ctx, okmsId, pageSize, pageCursor, opts
+func (_m *APIMock) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string, opts ...types.RequestOption) (*types.ListSecretV2ResponseWithPagination, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, pageSize, pageCursor)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ListSecretV2")
@@ -1310,19 +1317,19 @@ func (_m *APIMock) ListSecretV2(ctx context.Context, okmsId uuid.UUID, pageSize 
 
 	var r0 *types.ListSecretV2ResponseWithPagination
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *uint32, *string) (*types.ListSecretV2ResponseWithPagination, error)); ok {
-		return rf(ctx, okmsId, pageSize, pageCursor)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *uint32, *string, ...types.RequestOption) (*types.ListSecretV2ResponseWithPagination, error)); ok {
+		return rf(ctx, okmsId, pageSize, pageCursor, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *uint32, *string) *types.ListSecretV2ResponseWithPagination); ok {
-		r0 = rf(ctx, okmsId, pageSize, pageCursor)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *uint32, *string, ...types.RequestOption) *types.ListSecretV2ResponseWithPagination); ok {
+		r0 = rf(ctx, okmsId, pageSize, pageCursor, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.ListSecretV2ResponseWithPagination)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *uint32, *string) error); ok {
-		r1 = rf(ctx, okmsId, pageSize, pageCursor)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *uint32, *string, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, pageSize, pageCursor, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -1340,13 +1347,21 @@ type APIMock_ListSecretV2_Call struct {
 //   - okmsId uuid.UUID
 //   - pageSize *uint32
 //   - pageCursor *string
-func (_e *APIMock_Expecter) ListSecretV2(ctx interface{}, okmsId interface{}, pageSize interface{}, pageCursor interface{}) *APIMock_ListSecretV2_Call {
-	return &APIMock_ListSecretV2_Call{Call: _e.mock.On("ListSecretV2", ctx, okmsId, pageSize, pageCursor)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) ListSecretV2(ctx interface{}, okmsId interface{}, pageSize interface{}, pageCursor interface{}, opts ...interface{}) *APIMock_ListSecretV2_Call {
+	return &APIMock_ListSecretV2_Call{Call: _e.mock.On("ListSecretV2",
+		append([]interface{}{ctx, okmsId, pageSize, pageCursor}, opts...)...)}
 }
 
-func (_c *APIMock_ListSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string)) *APIMock_ListSecretV2_Call {
+func (_c *APIMock_ListSecretV2_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, pageSize *uint32, pageCursor *string, opts ...types.RequestOption)) *APIMock_ListSecretV2_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*uint32), args[3].(*string))
+		variadicArgs := make([]types.RequestOption, len(args)-4)
+		for i, a := range args[4:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*uint32), args[3].(*string), variadicArgs...)
 	})
 	return _c
 }
@@ -1356,7 +1371,7 @@ func (_c *APIMock_ListSecretV2_Call) Return(_a0 *types.ListSecretV2ResponseWithP
 	return _c
 }
 
-func (_c *APIMock_ListSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, *uint32, *string) (*types.ListSecretV2ResponseWithPagination, error)) *APIMock_ListSecretV2_Call {
+func (_c *APIMock_ListSecretV2_Call) RunAndReturn(run func(context.Context, uuid.UUID, *uint32, *string, ...types.RequestOption) (*types.ListSecretV2ResponseWithPagination, error)) *APIMock_ListSecretV2_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -1423,9 +1438,16 @@ func (_c *APIMock_ListSecretVersionV2_Call) RunAndReturn(run func(context.Contex
 	return _c
 }
 
-// ListServiceKeys provides a mock function with given fields: ctx, okmsId, continuationToken, maxKey, state
-func (_m *APIMock) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates) (*types.ListServiceKeysResponse, error) {
-	ret := _m.Called(ctx, okmsId, continuationToken, maxKey, state)
+// ListServiceKeys provides a mock function with given fields: ctx, okmsId, continuationToken, maxKey, state, opts
+func (_m *APIMock) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates, opts ...types.RequestOption) (*types.ListServiceKeysResponse, error) {
+	_va := make([]interface{}, len(opts))
+	for _i := range opts {
+		_va[_i] = opts[_i]
+	}
+	var _ca []interface{}
+	_ca = append(_ca, ctx, okmsId, continuationToken, maxKey, state)
+	_ca = append(_ca, _va...)
+	ret := _m.Called(_ca...)
 
 	if len(ret) == 0 {
 		panic("no return value specified for ListServiceKeys")
@@ -1433,19 +1455,19 @@ func (_m *APIMock) ListServiceKeys(ctx context.Context, okmsId uuid.UUID, contin
 
 	var r0 *types.ListServiceKeysResponse
 	var r1 error
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates) (*types.ListServiceKeysResponse, error)); ok {
-		return rf(ctx, okmsId, continuationToken, maxKey, state)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates, ...types.RequestOption) (*types.ListServiceKeysResponse, error)); ok {
+		return rf(ctx, okmsId, continuationToken, maxKey, state, opts...)
 	}
-	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates) *types.ListServiceKeysResponse); ok {
-		r0 = rf(ctx, okmsId, continuationToken, maxKey, state)
+	if rf, ok := ret.Get(0).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates, ...types.RequestOption) *types.ListServiceKeysResponse); ok {
+		r0 = rf(ctx, okmsId, continuationToken, maxKey, state, opts...)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*types.ListServiceKeysResponse)
 		}
 	}
 
-	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates) error); ok {
-		r1 = rf(ctx, okmsId, continuationToken, maxKey, state)
+	if rf, ok := ret.Get(1).(func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates, ...types.RequestOption) error); ok {
+		r1 = rf(ctx, okmsId, continuationToken, maxKey, state, opts...)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -1464,13 +1486,21 @@ type APIMock_ListServiceKeys_Call struct {
 //   - continuationToken *string
 //   - maxKey *uint32
 //   - state *types.KeyStates
-func (_e *APIMock_Expecter) ListServiceKeys(ctx interface{}, okmsId interface{}, continuationToken interface{}, maxKey interface{}, state interface{}) *APIMock_ListServiceKeys_Call {
-	return &APIMock_ListServiceKeys_Call{Call: _e.mock.On("ListServiceKeys", ctx, okmsId, continuationToken, maxKey, state)}
+//   - opts ...types.RequestOption
+func (_e *APIMock_Expecter) ListServiceKeys(ctx interface{}, okmsId interface{}, continuationToken interface{}, maxKey interface{}, state interface{}, opts ...interface{}) *APIMock_ListServiceKeys_Call {
+	return &APIMock_ListServiceKeys_Call{Call: _e.mock.On("ListServiceKeys",
+		append([]interface{}{ctx, okmsId, continuationToken, maxKey, state}, opts...)...)}
 }
 
-func (_c *APIMock_ListServiceKeys_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates)) *APIMock_ListServiceKeys_Call {
+func (_c *APIMock_ListServiceKeys_Call) Run(run func(ctx context.Context, okmsId uuid.UUID, continuationToken *string, maxKey *uint32, state *types.KeyStates, opts ...types.RequestOption)) *APIMock_ListServiceKeys_Call {
 	_c.Call.Run(func(args mock.Arguments) {
-		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*string), args[3].(*uint32), args[4].(*types.KeyStates))
+		variadicArgs := make([]types.RequestOption, len(args)-5)
+		for i, a := range args[5:] {
+			if a != nil {
+				variadicArgs[i] = a.(types.RequestOption)
+			}
+		}
+		run(args[0].(context.Context), args[1].(uuid.UUID), args[2].(*string), args[3].(*uint32), args[4].(*types.KeyStates), variadicArgs...)
 	})
 	return _c
 }
@@ -1480,7 +1510,7 @@ func (_c *APIMock_ListServiceKeys_Call) Return(_a0 *types.ListServiceKeysRespons
 	return _c
 }
 
-func (_c *APIMock_ListServiceKeys_Call) RunAndReturn(run func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates) (*types.ListServiceKeysResponse, error)) *APIMock_ListServiceKeys_Call {
+func (_c *APIMock_ListServiceKeys_Call) RunAndReturn(run func(context.Context, uuid.UUID, *string, *uint32, *types.KeyStates, ...types.RequestOption) (*types.ListServiceKeysResponse, error)) *APIMock_ListServiceKeys_Call {
 	_c.Call.Return(run)
 	return _c
 }

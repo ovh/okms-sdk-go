@@ -111,6 +111,7 @@ paths:
             type: integer
             format: uint32
             default: 100
+        - $ref: '#/components/parameters/withConsumers'
       responses:
         '200':
           description: List of service keys.
@@ -932,6 +933,7 @@ paths:
         - $ref: '#/components/parameters/okmsId'
         - $ref: '#/components/parameters/paginationSize'
         - $ref: '#/components/parameters/paginationCursor'
+        - $ref: '#/components/parameters/withConsumers'
       responses:
         '200':
           description: List of all secrets
@@ -2509,6 +2511,16 @@ components:
       schema:
         type: string
         format: uuid
+    withConsumers:
+      name: withConsumers
+      in: query
+      description: >-
+        Also return on each listed object the OVHcloud services using it (`consumers`). Without it, list items
+        carry `provider` and `consumerCount` only.
+      required: false
+      schema:
+        type: boolean
+        default: false
   securitySchemes:
     personalAccessToken:
       type: http
@@ -2983,7 +2995,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DependencyItem'
-          description: OVHcloud services using the object. Only on single-object reads.
+          description: >-
+            OVHcloud services using the object. Always on single-object reads; on list items only when the
+            list is called with `withConsumers=true`.
       additionalProperties: false
       description: Get service key response
     JsonWebKeyRequest:
@@ -3811,7 +3825,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DependencyItem'
-          description: OVHcloud services using the object. Only on single-object reads.
+          description: >-
+            OVHcloud services using the object. Always on single-object reads; on list items only when the
+            list is called with `withConsumers=true`.
     PutSecretV2Request:
       type: object
       properties:
